@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panel Studio｜互動漫畫產品原型 v5.2</title>
+<title>FrameHarbor｜互動漫畫產品原型 v5.3</title>
 <style>
 .reader-nav45{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.reader-nav45 button.active,.filter45.active{color:var(--accent);border-color:var(--accent)}
 .browse45{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:18px 0}.browse45 label{margin:0}
@@ -275,13 +275,13 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
 </head>
 <body>
 <header><div class="top">
-<div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="#17200b"><path d="M3 3h8v18H3zm10 0h8v8h-8zm0 10h8v8h-8z"/></svg></span>Panel Studio</div>
+<div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="#17200b"><path d="M3 3h8v18H3zm10 0h8v8h-8zm0 10h8v8h-8z"/></svg></span>FrameHarbor</div>
 <nav aria-label="主要導覽">
 <button data-tab="reader" class="selected">閱讀體驗</button>
 <button data-tab="editor">作者工作室</button>
 <button data-tab="case">產品案例</button>
 </nav>
-<span class="badge">PORTFOLIO · PROTOTYPE V5.2</span>
+<span class="badge">PORTFOLIO · PROTOTYPE V5.3</span>
 </div></header>
 <main>
 <section id="reader">
@@ -292,7 +292,7 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
 </nav>
 <section id="hub45" class="hub45">
 <section id="demo50" class="demo50" aria-label="作品集快速體驗">
- <div><div class="eyebrow">aniComic · Portfolio demo</div><h2>用自己的節奏閱讀有聲漫畫</h2>
+ <div><div class="eyebrow">FrameHarbor · Portfolio demo</div><h2>用自己的節奏閱讀有聲漫畫</h2>
  <p class="muted">從示範作品體驗分格演出，或查看產品設計決策。</p></div>
  <div class="row"><button id="startDemo50" class="primary">體驗示範漫畫</button><button id="caseDemo50">查看產品案例</button></div>
 </section>
@@ -436,7 +436,7 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
 </section>
 <section id="case" class="hidden">
 <div class="intro"><div><div class="eyebrow">Product case study</div><h1>從遊戲引擎走向 Web</h1><p class="muted">產品規劃、設計取捨與可操作原型。</p></div></div>
-<div class="case-grid"><div class="card case-wide"><div class="eyebrow">Product plan / 新版規劃</div><h3>以分格演出串起創作與閱讀</h3><p>延續 aniComic 讓每個人製作有聲微漫畫的理念。先以 Web 驗證作者能否安排畫面、文字與音效，以及讀者能否依自己的節奏閱讀。</p></div><div class="card"><div class="eyebrow">Creator flow</div><h3>作者操作流程</h3><p>建立頁面 → 選取分格 → 加入圖片與對話 → 調整圖層順序及動畫時間 → 設定本格音效 → 預覽 → 儲存本機草稿。</p></div><div class="card"><div class="eyebrow">Reader flow</div><h3>讀者操作流程</h3><p>選擇作品 → 整頁瀏覽 → 切換逐格或自動播放 → 開啟音訊 → 放大或全螢幕閱讀 → 收藏或模擬解鎖。</p></div>
+<div class="case-grid"><div class="card case-wide"><div class="eyebrow">Product plan / 新版規劃</div><h3>以分格演出串起創作與閱讀</h3><p>延續 FrameHarbor 讓每個人製作有聲微漫畫的理念。先以 Web 驗證作者能否安排畫面、文字與音效，以及讀者能否依自己的節奏閱讀。</p></div><div class="card"><div class="eyebrow">Creator flow</div><h3>作者操作流程</h3><p>建立頁面 → 選取分格 → 加入圖片與對話 → 調整圖層順序及動畫時間 → 設定本格音效 → 預覽 → 儲存本機草稿。</p></div><div class="card"><div class="eyebrow">Reader flow</div><h3>讀者操作流程</h3><p>選擇作品 → 整頁瀏覽 → 切換逐格或自動播放 → 開啟音訊 → 放大或全螢幕閱讀 → 收藏或模擬解鎖。</p></div>
 <div class="card case-wide"><div class="eyebrow">01 / Context</div><h3>產品背景</h3><p>原有互動漫畫概念包含作者逐格編輯、圖片與音訊圖層、動畫播放及讀者互動。新版探索以瀏覽器完成橫版漫畫創作與閱讀，降低使用者開始體驗的門檻。</p>
 <div class="metric-grid"><div class="metric"><strong>2</strong><span class="small">作者與讀者角色</span></div><div class="metric"><strong>3</strong><span class="small">閱讀模式</span></div><div class="metric"><strong>16:9</strong><span class="small">橫式畫布</span></div></div></div>
 <div class="card"><div class="eyebrow">02 / Problem</div><h3>使用者需求</h3><ul><li>作者需要直覺的分格、圖層與演出設定。</li><li>讀者需要自行決定閱讀節奏。</li><li>發行方需要規劃授權、互動與收益。</li></ul></div>
@@ -452,15 +452,15 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
 <dialog id="importDialog46" class="import46" aria-labelledby="importTitle46">
  <div class="row between"><h2 id="importTitle46">匯入作品</h2><button id="closeImport46">關閉</button></div>
  <p class="small muted">匯入會建立新作品，保留現有作品。</p>
- <label for="importMode46">匯入方式</label><select id="importMode46"><option value="images">分頁圖片 · 每張一頁</option><option value="project">aniComic 作品檔</option></select>
+ <label for="importMode46">匯入方式</label><select id="importMode46"><option value="images">分頁圖片 · 每張一頁</option><option value="project">FrameHarbor 作品檔</option></select>
  <label for="importName46">新作品名稱</label><input id="importName46" maxlength="40" placeholder="輸入作品名稱">
  <div id="importImages46"><label for="importFiles46">選擇 PNG、JPEG 或 WebP（每張最多 1.5 MB）</label>
  <input id="importFiles46" type="file" multiple accept="image/png,image/jpeg,image/webp"><p class="small muted">依檔名排序，可在下方調整順序。</p></div>
- <div id="importProject46" hidden><label for="projectFile46">選擇 aniComic JSON 作品檔</label><input id="projectFile46" type="file" accept=".json,application/json"></div>
+ <div id="importProject46" hidden><label for="projectFile46">選擇 FrameHarbor JSON 作品檔</label><input id="projectFile46" type="file" accept=".json,application/json"></div>
  <div id="importPreview46"></div><p id="importStatus46" role="status" class="small muted"></p>
  <div class="row"><button id="commitImport46" class="primary">建立匯入作品</button></div>
 </dialog></main>
-<footer>aniComic · Panel Studio 作品集原型｜資料僅儲存在目前瀏覽器，購買與收益為流程示意。<br>© 2026 aniComic · <a href="copyright.html" style="color:var(--accent)">著作權與素材說明</a></footer>
+<footer>FrameHarbor · FrameHarbor 作品集原型｜資料僅儲存在目前瀏覽器，購買與收益為流程示意。<br>© 2026 FrameHarbor · <a href="copyright.html" style="color:var(--accent)">著作權與素材說明</a></footer>
 <audio id="player" loop></audio>
 <script>
 const $=id=>document.getElementById(id);
@@ -1524,7 +1524,7 @@ const genres45=['未分類','科幻','奇幻','懸疑','日常','冒險','愛情
 let readerView45='discover',shelfFilter45='all',detailId45='',positionTimer45=null;
 const options45=(values)=>values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
 function meta45(d){
- if(!d.meta45)d.meta45={author:d.title==='末班車的訊號'?'Panel Studio':'未填寫作者',
+ if(!d.meta45)d.meta45={author:d.title==='末班車的訊號'?'FrameHarbor':'未填寫作者',
   genre:d.title==='末班車的訊號'?'科幻':'未分類',
   desc:d.title==='末班車的訊號'?'一名旅人在雨夜收到來自末班車的訊號。':'尚未填寫作品簡介。'};
  return d.meta45;
@@ -1857,7 +1857,7 @@ function validProject46(obj){
  const raster=v=>typeof v==='string'&&/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(v);
  const audio=v=>typeof v==='string'&&/^data:audio\/[a-z0-9.+-]+(?:;[^,]*)?;base64,[a-z0-9+/=]+$/i.test(v);
  const range=(v,min,max)=>v===undefined||(typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max);
- if(obj?.format!=='aniComic-project'||!d||typeof d.title!=='string'||!d.title.trim()||d.title.length>200||
+ if(!['FrameHarbor-project','aniComic-project'].includes(obj?.format)||!d||typeof d.title!=='string'||!d.title.trim()||d.title.length>200||
   !Array.isArray(d.pages)||!d.pages.length||d.pages.length>1000||
   !Array.isArray(d.chapters)||!d.chapters.length||!d.chapters.every(c=>c&&safeId(c.id)&&typeof c.title==='string'))return false;
  if(new Set(d.chapters.map(c=>c.id)).size!==d.chapters.length)return false;
@@ -1888,7 +1888,7 @@ async function selectProject46(f){
   const obj=JSON.parse(await f.text());if(!validProject46(obj))throw Error('format');
   if(token!==importToken46)return;importProject46=obj.data;
   $('importStatus46').textContent='作品檔已就緒。';renderImport46();
- }catch(e){if(token===importToken46)$('importStatus46').textContent='無法讀取作品檔，請選擇本原型匯出的 aniComic JSON。';}
+ }catch(e){if(token===importToken46)$('importStatus46').textContent='無法讀取作品檔，請選擇本原型匯出的 FrameHarbor JSON。';}
 }
 function commitImport46(){
  const project=$('importMode46').value==='project';
@@ -1920,9 +1920,9 @@ function export46(){
  persist(true);
  const d=JSON.parse(JSON.stringify(data));
  delete d.metrics;delete d.reader45;d.favorite=false;d.purchases=[];d.views=0;d.shares=0;
- const blob=new Blob([JSON.stringify({format:'aniComic-project',version:46,data:d})],{type:'application/json'});
+ const blob=new Blob([JSON.stringify({format:'FrameHarbor-project',version:46,data:d})],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=(data.title||'作品')+'.aniComic.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ a.href=url;a.download=(data.title||'作品')+'.FrameHarbor.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function init46(){
  document.querySelectorAll('[data-editor46]').forEach(b=>b.onclick=()=>{editorSection46=b.dataset.editor46;editorNav46();});
@@ -2376,7 +2376,7 @@ function installStories51(){
   const id='story51-'+story.kind;
   if(library.works.some(w=>w.id===id))continue;
   const d=fresh(),k=story.kind;
-  d.title=story.title;d.meta45={author:'aniComic 原創示範',genre:story.genre,desc:story.desc};
+  d.title=story.title;d.meta45={author:'FrameHarbor 原創示範',genre:story.genre,desc:story.desc};
   const chapter={id:'chapter51-'+k,title:'第一幕',free:true,price:0,previewPages:0};
   d.chapters=[chapter];
   const panels=story.lines.map((text,i)=>{

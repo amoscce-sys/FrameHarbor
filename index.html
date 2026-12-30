@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FrameHarbor｜互動漫畫產品原型 v5.4</title>
+<title>FrameHarbor｜互動漫畫產品原型 v5.5</title>
 <style>
 .reader-nav45{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.reader-nav45 button.active,.filter45.active{color:var(--accent);border-color:var(--accent)}
 .browse45{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:18px 0}.browse45 label{margin:0}
@@ -302,6 +302,233 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
 @media(max-width:1050px){.studio-top48{grid-template-columns:minmax(0,1fr) minmax(260px,310px)}}
 @media(max-width:900px){.studio-top48{grid-template-columns:1fr}.track-ruler54>span,.track-name{width:85px;flex-basis:85px}}
 @media(max-width:520px){.track-ruler54>span,.track-name{width:68px;flex-basis:68px}.track-scale54 span{font-size:9px}.layer.text{padding:5px 8px}}
+
+/* v5.5：版面重排（首頁、閱讀器控制列、作者工作室） */
+h1{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.5px;margin:0 0 6px}
+h2{font-size:21px;letter-spacing:0}
+.small,label,.seg button,.save50{font-size:14px}
+.section-label,.eyebrow{font-size:12px;letter-spacing:1px}
+.badge{font-size:12px;letter-spacing:.5px}
+.tag45,.tag,.motion-target,.layer-drop p,.motion-feedback,footer{font-size:13px}
+.layer-desc small,.story-card48 small,.story-card48 b,.work-info small,.track-ruler54,.track-name small,.panel-number{font-size:12px}
+.layer-desc b,.track-name{font-size:13px}
+input:not([type]),input[type=search]{width:100%;background:#141923;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px}
+input:not([type=range]):not([type=checkbox]):not([type=file]),select{min-height:42px}
+input::placeholder{color:#8f9ab0;opacity:1}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;vertical-align:-4px}
+input[type=file]{font-size:13px;color:var(--muted)}
+input::file-selector-button{font:inherit;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-right:10px;cursor:pointer}
+summary{cursor:pointer}
+textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.demo-tools55{border:1px dashed #465169;border-radius:12px;padding:12px 16px;margin-top:16px;color:var(--muted)}
+.demo-tools55>summary{font-size:14px}
+.demo-tools55[open]>summary{margin-bottom:8px}
+.demo-tools55 .section-label{margin:16px 0 4px}
+.demo-tools55 select{width:auto;min-width:180px}
+#previewBanner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 首頁 */
+.demo50{padding:18px 22px;margin-bottom:26px}
+.demo50 p{font-size:15px}
+.hub45 .intro{margin-bottom:4px}
+.hub45 .browse45{margin:14px 0 18px}
+.hub-grid45{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.continue46{margin:0 0 16px}.continue46 p{margin:2px 0 0}
+#shelfFilters45{margin:16px 0}
+.detail-head55{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}
+.detail-cover45{height:auto;aspect-ratio:16/9}
+.detail-head55 .row{margin-top:16px}
+
+/* 閱讀器 */
+.stage:not(.whole) .panel-number{display:none}
+.panel-number{top:auto;left:auto;right:8px;bottom:8px}
+.controls55{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 16px 6px}
+.controls55 .seg{justify-self:start}
+.pager55,.view55{display:flex;align-items:center;gap:8px}
+.pager55 span{min-width:132px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.pager55 button{min-width:52px}
+.view55{justify-self:end}.view55 button{font-size:14px;padding:9px 12px}
+.readline55{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;min-height:46px;padding:4px 16px 10px}
+.readline55 .status{flex:1;min-width:0;min-height:0;margin:0;font-size:14px}
+.readline55 button{font-size:14px;padding:6px 12px}
+.actions55{margin-top:14px}
+#readerPlayer.theater .viewer{container-type:size}
+#readerPlayer.theater .stage{width:min(100cqw,calc(100cqh * 16 / 9))}
+#readerPlayer.theater .controls55,#readerPlayer.theater .readline55{flex:none;background:var(--surface)}
+#readerPlayer.theater #readerStatus{padding:0;background:none}
+@media(max-width:1180px){
+ .controls55{grid-template-columns:auto 1fr}
+ .controls55 .pager55{justify-self:end}
+ .controls55 .view55{grid-column:1/-1;justify-self:start}
+}
+
+/* 作者工作室 */
+.studio-head55{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;margin-bottom:8px}
+.studio-head55 h1{font-size:26px;margin:0}
+.studio-head55 .save50{flex:1;margin:0;min-width:200px}
+.help55 summary{color:var(--accent);font-size:14px}
+.help55[open]{flex-basis:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 16px}
+.help55 ol{margin:8px 0 0;padding-left:22px}
+#editor .editor-bar46 label{margin:0;white-space:nowrap}
+#editor>.reader-nav45{margin:8px 0 12px}
+#editor>.toast55{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:900;max-width:min(560px,calc(100vw - 32px));margin:0;padding:12px 18px;border:1px solid #789c41;border-radius:12px;background:#283125;color:var(--text);font-size:15px;box-shadow:0 8px 28px #0009}
+.toast55 button{margin-left:10px;padding:5px 12px;color:var(--accent)}
+.form55>*{max-width:760px}
+.form55>.rule{max-width:none}
+.library-panel h2{margin-bottom:4px}
+#valueBreakdown{margin:12px 0}
+.studio-top48{grid-template-columns:minmax(0,1fr) 380px}
+.stage-head48 h2,.stage-head48 h3,.inspector48 h2{font-size:17px}
+.timeline48{margin-top:0}
+.timeline48 #sceneStrip{display:none}
+#motionTracks{max-width:none}
+#motionTracks .small{margin-top:6px}
+.inspector48{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.layer-add55{display:flex;gap:6px;margin:10px 0;border-radius:10px}
+.layer-add55 button{flex:1;font-size:14px;padding:8px 6px;white-space:nowrap}
+.inspector48 #layers{max-height:244px;margin:0 0 4px}
+.layer-thumb{width:54px;height:auto;aspect-ratio:16/9}
+.layer-thumb img{object-fit:contain}
+.layer-eye{font-size:12px;min-height:32px;padding:4px 8px}
+.layer-order{flex-direction:row}.layer-order button{min-width:32px;min-height:32px;font-size:13px}
+.inspector48 .motion-tabs{gap:0;margin:10px 0 0;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.inspector48 .motion-tabs button{flex:1;min-width:0;padding:10px 2px;font-size:14px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);white-space:nowrap}
+.inspector48 .motion-tabs button.active{color:var(--accent);border-bottom-color:var(--accent)}
+.inspector48 .motion-feedback{min-height:0;margin:0}
+.inspector48 .motion-feedback:not(:empty){margin-top:10px}
+.inspector48 .motion-pane{border:0;background:none;padding:4px 0 10px;margin:0}
+.inspector48 #bgControls47,.inspector48 .audio46,.inspector48 #mixHeading47,.inspector48 .quick46{border:0;background:none;padding:0;margin:0}
+.inspector48 .audio46{border-top:1px solid var(--line);border-radius:0;margin-top:18px;padding-top:16px}
+.inspector48 .motion-pane h3{margin-top:12px}
+.inspector48 .quick46{margin:14px 0}
+#properties>.section-label{display:none}
+.case-grid+.guide50{margin-top:16px;padding:22px;border-radius:var(--radius)}
+.case-grid+.guide50 p{color:var(--muted);font-size:15px;margin-top:6px}
+.metric-grid{margin-bottom:0}
+
+@media(max-width:1050px){.studio-top48{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+ .studio-top48{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .work-canvas48{display:contents}
+ .inspector48{position:static;max-height:none;order:2}
+ .stage-card48{order:0}.storyboard48{order:1}.timeline48{order:3}
+ .detail-head55{grid-template-columns:1fr;gap:16px}
+}
+/* 手機調整設定時，畫布固定在上方 */
+@media(max-width:900px) and (min-height:640px) and (orientation:portrait){
+ .stage-card48{position:sticky;top:0;z-index:20;box-shadow:0 8px 16px #0008}
+ .stage-card48 .stage-head48,.stage-card48 .hint55{display:none}
+}
+@media(max-width:600px){
+ #editor .editor-bar46>div:first-child{flex:1 1 100%;flex-wrap:nowrap}
+ .editor-bar46>.row{width:100%}.editor-bar46>.row button{flex:1}
+ .controls55{grid-template-columns:1fr;padding:12px 12px 4px}
+ .controls55 .pager55{justify-self:stretch;justify-content:space-between;order:-1}
+ .controls55 .pager55 button{min-width:88px}
+ .controls55 .seg,.controls55 .view55{justify-self:stretch}
+ .controls55 .seg button,.controls55 .view55 button{flex:1;padding-left:4px;padding-right:4px;white-space:nowrap}
+ .readline55{padding:4px 12px 10px}
+ button,nav button,.seg button,#readerPlayer.theater button{min-height:44px}
+ .layer-eye,.layer-order button{min-height:40px}.layer-order button{min-width:38px}
+ .inspector48 #layers{max-height:none}
+ .book-body45 .row button{flex:1}
+ .browse45{grid-template-columns:1fr 1fr}.browse45 label:first-child{grid-column:1/-1}
+ .hub45 .intro .muted{font-size:15px}
+}
+/* 細修 */
+.hub-grid45{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
+.studio-head55{margin-bottom:12px}
+.form55 #removeCover46{margin-right:8px}
+.form55 #coverPreview46{margin:6px 0}
+#ratingSummary{margin-top:6px}
+.layer-thumb{background:#64748f}
+.layer-thumb .layer-symbol{color:#17200b}
+.layer-thumb .actor55{transform:scale(3);transform-origin:96% 92%}
+.layer-thumb .fx55{transform:scale(2.4)}
+@media(max-width:600px){.studio-head55 .save50{flex:1 1 100%;order:3}.studio-head55 .help55{margin-left:auto}.studio-head55 .help55[open]{order:4}.track-scale54 span{font-size:11px}}
+/* 複查後修正 */
+#editor>.toast55{width:max-content;max-width:min(560px,calc(100vw - 32px));z-index:9999}
+.toast55 button{white-space:nowrap}
+.layer-thumb:has(.fx55){background:#0d1a2b}
+#newChapter,#createWork{margin-bottom:6px}
+#importDialog46 #commitImport46{margin-top:12px}
+@media(max-width:600px){#newWorkTitle,#newChapterTitle{max-width:none!important;flex:1 1 100%}}
+@media(min-width:901px) and (min-height:760px){
+ .stage-card48 .editor-stage{width:min(100%,calc(50vh * 16 / 9));margin-inline:auto}
+}
+.storyboard48,.timeline48{isolation:isolate}
+.storyboard48 #sceneTotal{margin-right:auto}
+body:has(#editor:not(.hidden)) :is(.top,footer){max-width:1680px}
+/* 分鏡編輯（桌機）：一個畫面放得下，整頁不捲動，只在各區塊內捲動 */
+.studio48 :is(.inspector48,.timeline48,.story-list48){scrollbar-width:thin;scrollbar-color:#465063 transparent}
+@media(min-width:1051px) and (min-height:600px){
+ body:has(#editor:not(.hidden) #canvas46:not([hidden])){height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+ body:has(#editor:not(.hidden) #canvas46:not([hidden])) footer{display:none}
+ body:has(#editor:not(.hidden) #canvas46:not([hidden])) header{flex:none}
+ body:has(#editor:not(.hidden) #canvas46:not([hidden])) .top{min-height:56px;padding-block:6px;width:100%}
+ body:has(#editor:not(.hidden) #canvas46:not([hidden])) main{flex:1;min-height:0;width:100%;padding-block:10px 12px}
+ #editor:not(.hidden):has(#canvas46:not([hidden])){height:100%;display:grid;grid-template-columns:auto auto minmax(120px,1fr) auto auto;grid-template-rows:auto minmax(0,1fr);gap:10px 16px;align-items:center}
+ #editor:has(#canvas46:not([hidden]))>.studio-head55{display:contents}
+ #editor:has(#canvas46:not([hidden])) h1{grid-area:1/1;font-size:20px;white-space:nowrap}
+ #editor:has(#canvas46:not([hidden]))>.reader-nav45{grid-area:1/2;margin:0;flex-wrap:nowrap}
+ #editor:has(#canvas46:not([hidden]))>.reader-nav45 button{white-space:nowrap;padding:8px 12px}
+ #editor:has(#canvas46:not([hidden])) .save50{grid-area:1/3;min-width:0;font-size:13px;line-height:1.35}
+ #editor:has(#canvas46:not([hidden])) .help55{grid-area:1/4;position:relative;margin:0}
+ #editor:has(#canvas46:not([hidden])) .help55 summary{white-space:nowrap}
+ #editor:has(#canvas46:not([hidden])) .help55 ol{position:absolute;right:0;top:100%;z-index:60;width:380px;margin:8px 0 0;padding:14px 16px 14px 34px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px #000a}
+ #editor:has(#canvas46:not([hidden]))>.editor-bar46{grid-area:1/5;margin:0;padding:0;border:0;background:none;flex-wrap:nowrap;gap:12px}
+ #editor:has(#canvas46:not([hidden]))>.editor-bar46 select{width:190px;min-width:0}
+ #editor:has(#canvas46:not([hidden]))>.editor-bar46 :is(label,button){white-space:nowrap}
+ #editor:has(#canvas46:not([hidden]))>.editor-bar46 .row{flex-wrap:nowrap}
+ #canvas46:not([hidden]){grid-area:2/1/3/-1;height:100%;min-height:0;margin:0;padding:0}
+ #canvas46 .studio-foot48{display:none}
+ #canvas46 .studio-top48{height:100%;align-items:stretch;gap:12px}
+ #canvas46 .work-canvas48{display:grid;grid-template-columns:184px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0;height:100%}
+ #canvas46 .stage-card48{grid-area:1/2;container-type:size;margin:0;padding:12px}
+ #canvas46 .stage-card48 .stage-head48{display:none}
+ #canvas46 .stage-card48 .editor-stage{width:min(100%,calc((100cqh - 56px) * 16 / 9));margin-inline:auto}
+ #canvas46 .stage-actions48{margin:10px 0 0}
+ #canvas46 .storyboard48{grid-area:1/1;display:flex;flex-direction:column;min-height:0;margin:0;padding:12px}
+ #canvas46 .storyboard48 .stage-head48{display:contents}
+ #canvas46 .storyboard48 h3{order:1}
+ #canvas46 .storyboard48 #sceneTotal{order:2;margin:2px 0 8px}
+ #canvas46 .story-list48{order:3;flex:1;min-height:0;flex-direction:column;overflow:hidden auto;scroll-snap-type:none;padding:2px 6px 2px 2px}
+ #canvas46 .story-item55{flex:0 0 auto;width:100%}
+ #canvas46 .page-head55{flex:0 0 auto;flex-direction:row;justify-content:space-between;width:100%;padding:0}
+ #canvas46 .page-head55 b{padding-left:4px}
+ #canvas46 .timeline48{grid-area:2/1/3/-1;margin:0;max-height:min(300px,33vh);overflow:auto;padding:10px 14px}
+ #canvas46 .timeline48 .stage-head48{margin-bottom:4px}
+ #canvas46 .inspector48{position:static;max-height:none;height:100%;margin:0}
+}
+@media(min-width:1051px) and (min-height:600px) and (max-height:760px){#canvas46 .timeline48{max-height:158px}}
+@media(min-width:1051px) and (max-width:1300px) and (min-height:600px){
+ #editor:has(#canvas46:not([hidden])){column-gap:10px}
+ #editor:has(#canvas46:not([hidden])) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #editor:has(#canvas46:not([hidden]))>.editor-bar46 label{display:none}
+ #editor:has(#canvas46:not([hidden]))>.editor-bar46 select{width:160px}
+ #canvas46 .hint55{display:none}
+}
+@media(min-width:1051px) and (min-height:600px){
+ #canvas46 #editStage{container-type:inline-size}
+ #canvas46 #editStage .layer.text{font-size:max(8px,1.95cqw)!important;padding:1cqw 1.4cqw}
+}
+.work-row55{display:flex;align-items:center;min-width:0;border:1px solid var(--line);border-radius:10px;background:#222936}
+.work-row55:hover{border-color:#566176}.work-row55.active{border-color:#789c41;background:#303d27}
+.work-row55 .work-card,.work-row55 .work-card.active{flex:1;min-width:0;border:0;background:none}
+.work-del55{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:6px;padding:0;border:0;background:none;color:var(--muted);border-radius:8px}
+.work-del55:not(:disabled):is(:hover,:focus-visible){color:#ff9d94;background:#ff6b5e24}
+.story-item55{flex:0 0 148px;min-width:0;display:grid;scroll-snap-align:start}
+.story-item55>*{grid-area:1/1;min-width:0}.story-item55 .story-card48{width:100%}
+.story-item55 :is(b,small){padding-right:38px}
+.story-item55 .work-del55{align-self:end;justify-self:end;width:40px;height:40px;margin:0 2px 2px 0}
+.page-head55{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 2px;font-size:14px;color:var(--muted);white-space:nowrap}
+.page-head55.active{color:var(--text)}.page-head55 .work-del55{width:40px;height:40px;margin:0 2px 0 0}
+.layer-row .work-del55{width:36px;height:40px;margin:0}.layer-row{gap:5px}.layer-order{gap:3px}
+.del-dialog55{width:min(420px,calc(100vw - 32px))}.del-dialog55 h2{margin:0 0 8px;overflow-wrap:anywhere}
+.del-dialog55 .row{justify-content:flex-end;margin-top:18px}
+.danger55{background:#c8372d;border-color:#c8372d;color:#fff}.danger55:hover{background:#d9463b;border-color:#d9463b}
+#workList{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+#workList .work-info b{white-space:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -312,7 +539,7 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
 <button data-tab="editor">作者工作室</button>
 <button data-tab="case">產品案例</button>
 </nav>
-<span class="badge">PORTFOLIO · PROTOTYPE V5.4</span>
+<span class="badge">作品集原型 v5.5</span>
 </div></header>
 <main>
 <section id="reader">
@@ -322,14 +549,14 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
  <button id="discover45">探索作品</button><button id="openShelf">我的書櫃</button><button id="backRead45">作品詳情</button>
 </nav>
 <section id="hub45" class="hub45">
+<div id="continue46" hidden></div>
 <section id="demo50" class="demo50" aria-label="作品集快速體驗">
- <div><div class="eyebrow">FrameHarbor · Portfolio demo</div><h2>用自己的節奏閱讀有聲漫畫</h2>
- <p class="muted">從示範作品體驗分格演出，或查看產品設計決策。</p></div>
+ <div><h2>用自己的節奏閱讀有聲漫畫</h2>
+ <p class="muted">一次看一格，或讓畫面自動播放；開啟音訊可以聽到分格音效。</p></div>
  <div class="row"><button id="startDemo50" class="primary">體驗示範漫畫</button><button id="caseDemo50">查看產品案例</button></div>
 </section>
- <div class="intro"><div><div class="eyebrow" id="hubEyebrow45"></div><h1 id="hubTitle45"></h1><p class="muted" id="hubIntro45"></p></div></div>
- <div id="storyShortcuts51" class="guide50"><div class="eyebrow">Original stories</div><h3>原創動態示範</h3><div class="row" id="storyButtons51"></div><p class="small muted">選擇作品後切換逐格或自動播放，開啟音訊可聽見分格音效。整頁呈現靜態分格。</p></div>
-<div id="continue46" hidden></div><div id="browseControls45" class="browse45">
+ <div class="intro"><div><h1 id="hubTitle45"></h1><p class="muted" id="hubIntro45"></p></div></div>
+<div id="browseControls45" class="browse45">
   <label>搜尋作品<input id="search45" type="search" placeholder="作品名稱、作者或類型"></label>
   <label>類型<select id="genre45"></select></label>
   <label>排序<select id="sort45"><option value="default">預設順序</option><option value="rating">星等評價</option><option value="title">名稱</option></select></label>
@@ -337,106 +564,119 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
  <div id="shelfFilters45" class="row"></div><div id="hubContent45"></div>
 </section>
 <section id="detail45" class="card pad" hidden></section>
-<div id="readingView45"><div class="intro"><div><div class="eyebrow">Interactive comics / Reader</div><h1 id="storyTitle">末班車的訊號</h1><p class="muted">橫式分鏡、動態演出與自主閱讀節奏。</p></div><span class="badge">16:9 LANDSCAPE</span></div>
+<div id="readingView45"><div class="intro"><div><h1 id="storyTitle">末班車的訊號</h1><p id="readerMeta45" class="muted"></p></div></div>
 <div class="workspace">
 <div>
 <div class="card" id="readerPlayer">
 <div class="viewer"><div id="stage" class="stage whole" aria-label="漫畫閱讀畫面"></div></div>
-<div class="progress"><i id="progressBar" style="width:0%"></i></div><p id="currentPosition49" class="small muted"></p><p id="readerProgress45" class="small muted" style="padding:0 14px"></p><div style="padding:0 14px"><p id="progressNote49" class="small muted" role="status"></p></div>
-<div class="toolbar">
-<div class="seg" aria-label="閱讀模式"><button data-mode="whole" class="active">整頁</button><button data-mode="step">逐格</button><button data-mode="auto">自動播放</button></div>
-<div class="row"><button id="prev" aria-label="上一格或頁">←</button><span id="counter" class="small muted"></span><button id="next" aria-label="下一格或頁">→</button></div>
+<div class="progress"><i id="progressBar" style="width:0%"></i></div>
+<div class="controls55">
+<div class="seg" role="group" aria-label="閱讀模式"><button data-mode="whole" class="active">整頁</button><button data-mode="step">逐格</button><button data-mode="auto">自動播放</button></div>
+<div class="pager55"><button id="prev" aria-label="上一格或頁" title="上一格或頁（鍵盤 ←）">←</button><span id="counter"></span><button id="next" aria-label="下一格或頁" title="下一格或頁（鍵盤 →）">→</button></div>
+<div class="view55"><button id="sound">音訊：關</button><button id="expand" aria-pressed="false">放大閱讀</button><button id="fullscreen" aria-pressed="false">全螢幕</button></div>
 </div>
-<div class="toolbar" style="padding-top:0">
-<div class="row">
-<button id="expand" aria-pressed="false">▣ 放大閱讀</button>
-<button id="fullscreen" aria-pressed="false">⛶ 全螢幕</button>
-<button id="sound">音訊：關</button>
+<div class="readline55"><span id="readerProgress45" class="small muted"></span><span id="readerStatus" class="status" role="status"></span><button id="endNext55" hidden>看其他作品</button></div>
 </div>
-</div>
-<div id="readerStatus" class="status" role="status"></div>
-</div>
-<div class="toolbar" style="padding-left:0;padding-right:0">
-<div class="row"><button id="favorite">♡ 收藏</button><select id="shareKind" aria-label="分享情境"><option value="organic">一般分享</option><option value="campaign">活動分享</option><option value="reward">獎勵分享</option></select><button id="share">分享作品資訊</button><button id="unlock">模擬解鎖</button></div>
-</div>
+<div class="row actions55"><button id="favorite">♡ 收藏</button><button id="share">分享作品</button></div>
+<details class="demo-tools55"><summary>示範工具：分享情境與互動計分</summary>
+<p class="small muted">供展示產品規劃使用，一般閱讀不需要操作。</p>
+<label for="shareKind">分享情境</label><select id="shareKind"><option value="organic">一般分享</option><option value="campaign">活動分享</option><option value="reward">獎勵分享</option></select>
+<p class="small muted">分享情境為本機示範選項，無法判定讀者內心動機。</p>
+<div class="section-label">互動概況</div><p id="stats" class="small"></p>
+<div class="section-label">瀏覽紀錄方式</div><p id="progressNote49" class="small muted"></p>
+<button id="unlock" hidden>模擬解鎖</button></details>
 </div>
 <aside class="card pad">
-<div class="section-label">PAGES / 頁面</div><h2>作品目錄</h2>
+<h2>作品目錄</h2>
 <div id="chapters"></div>
 <div class="rule"></div>
-<div class="section-label">作品資訊</div>
-<p id="readerMeta45" class="small muted"></p><p id="readerDesc45" class="small muted" style="margin-top:8px"></p>
+<div class="section-label">作品簡介</div>
+<p id="readerDesc45" class="small muted"></p>
 <div class="rule"></div>
-<div class="section-label">互動概況</div><p id="stats" class="small"></p><div class="rule"></div><label for="readerRating">讀者星等評價</label><select id="readerRating"><option value="0">尚未評價</option><option value="1">1 星</option><option value="2">2 星</option><option value="3">3 星</option><option value="4">4 星</option><option value="5">5 星</option></select><p id="ratingSummary" class="small muted"></p><p class="small muted">分享情境為本機示範選項，無法判定讀者內心動機。</p>
+<label for="readerRating">讀者星等評價</label><select id="readerRating"><option value="0">尚未評價</option><option value="1">1 星</option><option value="2">2 星</option><option value="3">3 星</option><option value="4">4 星</option><option value="5">5 星</option></select><p id="ratingSummary" class="small muted"></p>
 </aside>
 </div>
 </div>
 </section>
 <section id="editor" class="hidden">
-<div class="intro"><div><div class="eyebrow">Creator workspace</div><h1>作者工作室</h1><p class="muted">編輯分格、調整圖層，並在閱讀器中預覽。</p></div></div>
-<p id="saveState50" class="save50" role="status" aria-live="polite">草稿儲存在目前瀏覽器，建議定期匯出備份。</p>
-<details class="guide50"><summary>第一次使用作者工作室</summary><ol><li>在「作品管理」建立作品或匯入作品。</li><li>在「分鏡編輯」新增頁面與分格，選取圖層調整位置。</li><li>在時間軸設定動畫與聲音，按上方「預覽」檢查演出。</li><li>按「儲存草稿」，並在作品管理匯出備份。</li></ol></details>
-<div class="editor-bar46"><div><div class="section-label">目前作品</div><select id="activeWork46" aria-label="切換編輯作品"></select></div><div class="row"><button id="quickImport46">匯入作品</button><button id="previewTop46">▷ 預覽</button><button id="saveTop46" class="primary">儲存草稿</button></div></div><nav class="reader-nav45" aria-label="作者工作區"><button data-editor46="works">作品管理</button><button data-editor46="publish">章節與收益</button><button data-editor46="canvas">分鏡編輯</button></nav><div id="editStatus" class="status" role="status"></div><div id="works46" hidden><details class="work-info48"><summary>作品名稱與讀者資訊</summary><label for="workTitle">作品名稱</label><input id="workTitle" type="text" maxlength="40"><details class="v44-box"><summary>讀者看到的作品資訊</summary><label>作者名稱<input id="metaAuthor45" maxlength="40"></label><label>作品類型<select id="metaGenre45"></select></label><label>作品簡介<textarea id="metaDesc45" maxlength="250" rows="3"></textarea></label><label for="coverFile46">作品封面（選填，最多 1 MB）</label><input id="coverFile46" type="file" accept="image/png,image/jpeg,image/webp"><div id="coverPreview46"></div><button id="removeCover46">移除自訂封面</button><button id="saveMeta45">更新作品資訊</button></details>
-</details><div class="row" style="margin-bottom:14px"><button id="importOpen46" class="primary">匯入作品</button><button id="export46">匯出目前作品</button></div><section class="card pad library-panel"><div class="row between"><div><div class="section-label">WORK LIBRARY</div><h2>作品列表</h2></div></div>
-<div id="workList" class="work-list"></div><div class="row"><input id="newWorkTitle" type="text" maxlength="40" placeholder="輸入新作品名稱" style="max-width:280px"><button id="createWork" class="primary">＋ 建立作品</button></div>
-<div class="rule"></div><h3>讀者價值概況</h3><div id="valueBreakdown" class="v44-grid"></div>
-<p class="small muted">閱讀依最高達成級別計分。分享依情境分開計算，星等與收入獨立呈現。</p>
-<details><summary>調整評分權重</summary><div id="valueWeights" class="key-form"></div></details>
-<div class="row" style="margin-top:10px"><select id="simulateKind" aria-label="模擬指標" style="max-width:180px"><option value="start">開始閱讀</option><option value="half">閱讀過半</option><option value="complete">完整閱讀</option><option value="favorite">收藏</option><option value="organic">一般分享</option><option value="campaign">活動分享</option><option value="reward">獎勵分享</option></select><button id="simulateValue">模擬 +1</button></div><p id="purchaseStats" class="small muted"></p></section>
-</div><div id="publish46" hidden><section class="card pad library-panel"><div class="section-label">PUBLISHING</div><h2>章節與付費設定</h2>
+<div class="studio-head55"><h1>作者工作室</h1><p id="saveState50" class="save50" role="status" aria-live="polite">草稿儲存在目前瀏覽器，建議定期匯出備份。</p>
+<details class="help55"><summary>第一次使用？</summary><ol><li>在「作品管理」建立作品或匯入作品。</li><li>在「分鏡編輯」新增頁面與分格，選取圖層調整位置。</li><li>在「圖層動畫」「畫面動態」「聲音」分頁設定演出，按上方「預覽」檢查演出。</li><li>按「儲存草稿」，並在作品管理匯出備份。</li></ol></details></div>
+<div class="editor-bar46"><div><label for="activeWork46">目前作品</label><select id="activeWork46"></select></div><div class="row"><button id="previewTop46">預覽</button><button id="saveTop46" class="primary">儲存草稿</button></div></div>
+<nav class="reader-nav45" aria-label="作者工作區"><button data-editor46="works">作品管理</button><button data-editor46="publish">章節與收益</button><button data-editor46="canvas">分鏡編輯</button></nav>
+<div id="editStatus" class="status toast55" role="status"></div>
+<div id="works46" hidden>
+<section class="card pad library-panel"><div class="row between"><h2>作品列表</h2><div class="row"><button id="importOpen46">匯入作品</button><button id="export46">匯出目前作品</button></div></div>
+<div id="workList" class="work-list"></div>
+<label for="newWorkTitle">建立新作品</label><div class="row"><input id="newWorkTitle" type="text" maxlength="40" placeholder="輸入作品名稱" style="max-width:280px"><button id="createWork">＋ 建立作品</button></div></section>
+<section class="card pad library-panel form55"><h2>目前作品的資訊</h2><p class="small muted">讀者在探索作品與作品詳情看到的內容。</p>
+<label for="workTitle">作品名稱</label><input id="workTitle" type="text" maxlength="40"><label>作者名稱<input id="metaAuthor45" maxlength="40"></label><label>作品類型<select id="metaGenre45"></select></label><label>作品簡介<textarea id="metaDesc45" maxlength="250" rows="3"></textarea></label><label for="coverFile46">作品封面（選填，最多 1 MB）</label><input id="coverFile46" type="file" accept="image/png,image/jpeg,image/webp"><div id="coverPreview46"></div><button id="removeCover46">移除自訂封面</button><button id="saveMeta45">更新作品資訊</button></section>
+<section class="card pad library-panel"><h2>讀者價值概況</h2><div id="valueBreakdown" class="v44-grid"></div>
+<p class="small muted">閱讀依最高達成級別計分。分享依情境分開計算，星等與收入獨立呈現。</p><p id="purchaseStats" class="small muted"></p>
+<details class="demo-tools55"><summary>示範工具：模擬讀者數據與評分權重</summary>
+<label for="simulateKind">模擬指標</label><div class="row"><select id="simulateKind" aria-label="模擬指標" style="max-width:180px"><option value="start">開始閱讀</option><option value="half">閱讀過半</option><option value="complete">完整閱讀</option><option value="favorite">收藏</option><option value="organic">一般分享</option><option value="campaign">活動分享</option><option value="reward">獎勵分享</option></select><button id="simulateValue">模擬 +1</button></div>
+<div class="section-label">評分權重</div><div id="valueWeights" class="key-form"></div></details></section>
+<details class="demo-tools55"><summary>草稿工具</summary><button id="reset">用《末班車的訊號》取代目前作品</button></details>
+</div><div id="publish46" hidden><section class="card pad library-panel form55"><h2>章節與付費設定</h2>
 <div class="v44-grid"><div><label for="chapterEdit">編輯章節</label><select id="chapterEdit"></select></div><div><label for="pageChapter">目前頁面所屬章節</label><select id="pageChapter"></select></div></div>
 <label for="chapterName">章節名稱</label><input id="chapterName" type="text" maxlength="40">
 <label><input id="chapterFree" type="checkbox"> 免費章節</label>
 <div class="v44-grid"><div><label for="chapterPrice">模擬價格 NT$</label><input id="chapterPrice" type="number" min="0"></div><div><label for="chapterPreview">付費章免費試閱頁數</label><input id="chapterPreview" type="number" min="0"></div></div>
-<div class="row" style="margin-top:10px"><input id="newChapterTitle" type="text" placeholder="新章節名稱" style="max-width:220px"><button id="newChapter">新增章節</button></div>
+<div class="rule"></div><label for="newChapterTitle">新增章節</label><div class="row"><input id="newChapterTitle" type="text" placeholder="輸入章節名稱" style="max-width:260px"><button id="newChapter">新增章節</button></div>
 <p id="revenueSummary" class="small muted"></p><p class="small muted">購買與收益僅供流程示意，不會扣款。</p></section>
-</div><div id="canvas46" class="studio48">
+</div>
+<div id="canvas46" class="studio48">
 <div class="studio-top48">
  <div class="work-canvas48">
   <section class="stage-card48" aria-label="分鏡畫布">
-   <div class="stage-head48"><div><div class="section-label">CANVAS / 16:9</div><h2>分鏡畫布</h2></div>
-    <span class="tag" id="canvasPos48"></span></div>
+   <div class="stage-head48"><h2>分鏡畫布</h2><span class="tag" id="canvasPos48"></span></div>
    <div class="editor-stage" id="editStage"></div>
    <div class="stage-actions48"><div class="row"><button id="prevStory48" aria-label="上一格">←</button><button id="nextStory48" aria-label="下一格">→</button>
     <button id="addPanel">＋ 分格</button><button id="newPage">＋ 頁面</button></div>
-    <div class="row"><button id="jumpLayers46">圖層管理</button><button id="jumpTimeline48">時間軸</button></div></div>
-   <p class="small muted">拖曳畫布上的圖層調整位置。</p>
+    <span class="small muted hint55">拖曳圖層調整位置，也可以把圖片檔拖進畫布</span></div>
   </section>
   <section class="storyboard48" aria-label="分鏡縮圖列">
-   <div class="stage-head48"><div><div class="section-label">STORYBOARD</div><h3>分鏡縮圖</h3></div></div>
+   <div class="stage-head48"><h3>分鏡縮圖</h3><span id="sceneTotal" class="small muted"></span></div>
    <div id="panelChoices" class="story-list48"></div>
   </section>
+  <section class="timeline48" id="timelineSection48" aria-label="圖層時間軸">
+   <div class="stage-head48"><h3>圖層時間軸</h3><span id="timelinePos48" class="small muted"></span></div>
+   <div class="chips" id="sceneStrip"></div><div id="motionTracks"></div>
+  </section>
  </div>
- <aside class="inspector48" aria-label="圖層與屬性"><div class="row between"><h2 id="layersHeading46">圖層管理</h2><span id="layerCount" class="tag"></span></div><div id="layerDrop" class="layer-drop"><button id="addImage" class="primary">加入圖層圖片</button><p>加入目前分格的圖片圖層，或拖曳至畫布</p><input class="hidden" id="imageFile" type="file" accept="image/png,image/jpeg,image/webp" multiple></div><div class="layer-tools54"><button id="addText">＋ 新增文字</button><button id="addBg47">選取背景</button></div><div class="section-label layer-list-head">圖層順序 · 上方顯示在最前</div><div id="layers"></div><details class="props48" open><summary>選取圖層的屬性</summary><label for="layerName">圖層名稱</label><input id="layerName" type="text" maxlength="40"><div id="properties"></div>
-<div id="bgControls47" hidden><h3>背景調整</h3>
-<label for="bgFile47">更換背景圖片</label><input id="bgFile47" type="file" accept="image/png,image/jpeg,image/webp">
+ <aside class="inspector48" aria-label="圖層與屬性"><div class="row between"><h2 id="layersHeading46">圖層</h2><span id="layerCount" class="tag"></span></div>
+<div id="layerDrop" class="layer-add55"><button id="addImage">＋ 圖片</button><button id="addText">＋ 文字</button><button id="addBg47">選取背景</button><input class="hidden" id="imageFile" type="file" accept="image/png,image/jpeg,image/webp" multiple></div>
+<div id="layers"></div>
+<div class="motion-tabs" role="tablist" aria-label="圖層與演出設定"><button role="tab" data-motion-tab="props">屬性</button><button role="tab" data-motion-tab="layer">圖層動畫</button><button role="tab" data-motion-tab="scene">畫面動態</button><button role="tab" data-motion-tab="audio">聲音</button></div>
+<p id="motionFeedback" class="motion-feedback" role="status"></p>
+<div class="motion-pane" data-motion-pane="props"><label for="layerName">圖層名稱</label><input id="layerName" type="text" maxlength="40"><div id="properties"></div>
+<div id="bgControls47" hidden><label for="bgFile47">更換背景圖片</label><input id="bgFile47" type="file" accept="image/png,image/jpeg,image/webp">
 <button id="bgBuiltin47">使用此格示範背景</button>
 <div class="bg-fields47"><div><label for="bgX47">水平 %</label><input id="bgX47" type="number" step="1" min="-100" max="100"></div><div><label for="bgY47">垂直 %</label><input id="bgY47" type="number" step="1" min="-100" max="100"></div><div><label for="bgW47">寬度 %</label><input id="bgW47" type="number" step="1" min="10" max="300"></div><div><label for="bgH47">高度 %</label><input id="bgH47" type="number" step="1" min="10" max="300"></div><div><label for="bgRot47">旋轉 °</label><input id="bgRot47" type="number" step="1" min="-360" max="360"></div><div><label for="bgScale47">縮放倍率</label><input id="bgScale47" type="number" step="0.1" min="0.1" max="5"></div><div><label for="bgOpacity47">不透明度</label><input id="bgOpacity47" type="number" step="0.1" min="0" max="1"></div></div>
 <label for="bgFit47">圖片填滿方式</label><select id="bgFit47"><option value="cover">裁切填滿</option><option value="contain">完整顯示</option><option value="fill">拉伸填滿</option></select>
 <label><input id="bgVisible47" type="checkbox"> 顯示背景</label>
 <label for="bgTarget47">複製背景至</label><select id="bgTarget47"></select><button id="bgCopy47">複製至指定分格</button>
 <div class="row"><button id="bgReset47">重設位置</button><button id="bgDelete47">移除背景</button></div></div>
-</details><div class="rule"></div><button id="audioSidebar47">前往聲音設計</button><div hidden><label for="audioFile">舊版背景音樂</label><input id="audioFile" type="file" accept="audio/*"><p id="audioName"></p><button id="clearAudio">移除音訊</button></div></aside>
 </div>
-<section class="timeline48" id="timelineSection48" aria-label="動畫與聲音時間軸">
- <div class="timeline-box"><div class="section-label">MOTION / 演出設定</div><h3>動畫與聲音時間軸</h3><p id="timelinePos48" class="small muted"></p><div class="chips" id="sceneStrip"></div><p id="sceneTotal" class="small muted"></p><div class="motion-tabs" role="tablist" aria-label="演出設定"><button role="tab" data-motion-tab="layer">圖層動畫</button><button role="tab" data-motion-tab="scene">畫面動態</button><button role="tab" data-motion-tab="audio">聲音設計</button></div><div class="motion-pane" data-motion-pane="layer"><p id="motionTarget" class="motion-target"></p><div class="motion-selects"><div><label for="layerEnter">進場效果</label><select id="layerEnter">
+<div class="motion-pane" data-motion-pane="layer"><p id="motionTarget" class="motion-target"></p><div class="motion-selects"><div><label for="layerEnter">進場效果</label><select id="layerEnter">
 <option value="none">無</option><option value="fade">淡入</option><option value="right">由左至右滑入</option><option value="left">由右至左滑入</option>
 <option value="up">由下至上滑入</option><option value="down">由上至下滑入</option><option value="zoom">放大進場</option></select></div>
 <div><label for="layerExit">退場效果</label><select id="layerExit"><option value="none">無</option><option value="fade">淡出</option>
 <option value="right">向右滑出</option><option value="left">向左滑出</option><option value="up">向上滑出</option><option value="down">向下滑出</option><option value="zoom">縮小退場</option></select></div></div>
-<label for="exitDuration">退場秒數</label><input id="exitDuration" type="number" min=".1" max="10" step=".1"><label for="layerDelayRange">開始延遲（秒）</label><div class="range-field"><input id="layerDelayRange" type="range" min="0" max="10" step=".1"><input id="layerDelay" type="number" min="0" max="10" step=".1"></div><label for="layerDurationRange">動畫長度（秒）</label><div class="range-field"><input id="layerDurationRange" type="range" min=".1" max="10" step=".1"><input id="layerDuration" type="number" min=".1" max="10" step=".1"></div><div class="row" style="margin-top:12px"><button id="previewLayer">▷ 預覽此圖層</button></div><div class="section-label" style="margin-top:14px">圖層時間軸 · 綠色進場／橘色退場</div><div id="motionTracks"></div>
+<label for="exitDuration">退場秒數</label><input id="exitDuration" type="number" min=".1" max="10" step=".1"><label for="layerDelayRange">開始延遲（秒）</label><div class="range-field"><input id="layerDelayRange" type="range" min="0" max="10" step=".1"><input id="layerDelay" type="number" min="0" max="10" step=".1"></div><label for="layerDurationRange">動畫長度（秒）</label><div class="range-field"><input id="layerDurationRange" type="range" min=".1" max="10" step=".1"><input id="layerDuration" type="number" min=".1" max="10" step=".1"></div><div class="row" style="margin-top:12px"><button id="previewLayer">▷ 預覽此圖層</button></div>
 <details class="v44-box"><summary>進階 · 關鍵影格編輯</summary>
 <p class="small muted">位置為相對圖層的百分比，旋轉單位為度。設定影格後會優先於進退場預設。</p>
 <div class="row"><select id="motionPreset" aria-label="關鍵影格預設" style="max-width:170px"><option value="fade">淡入淡出</option><option value="slide">滑入滑出</option><option value="rotate">旋轉</option><option value="shake">震動</option><option value="reveal">隱藏後顯示</option></select><button id="applyMotionPreset">套用預設</button></div><div id="keyList" class="key-list"></div>
-<div class="key-form"><div><label for="kfTime">時間（秒）</label><input id="kfTime" type="number" min="0" max="30" step="0.1"></div><div><label for="kfX">水平 %</label><input id="kfX" type="number" min="-200" max="200" step="1"></div><div><label for="kfY">垂直 %</label><input id="kfY" type="number" min="-200" max="200" step="1"></div><div><label for="kfRotation">旋轉 °</label><input id="kfRotation" type="number" min="-720" max="720" step="1"></div><div><label for="kfScale">縮放 %</label><input id="kfScale" type="number" min="10" max="500" step="1"></div><div><label for="kfOpacity">透明度 %</label><input id="kfOpacity" type="number" min="0" max="100" step="1"></div><div><label for="pivotX">旋轉中心 X %</label><input id="pivotX" type="number" min="0" max="100" step="1"></div><div><label for="pivotY">旋轉中心 Y %</label><input id="pivotY" type="number" min="0" max="100" step="1"></div><div><label for="kfEasing">緩動</label><select id="kfEasing"><option value="linear">等速</option><option value="ease-in">漸入</option><option value="ease-out">漸出</option><option value="ease-in-out">漸入漸出</option></select></div></div>
+<div class="key-form"><div><label for="kfTime">時間（秒）</label><input id="kfTime" type="number" min="0" max="30" step="0.1"></div><div><label for="kfX">水平 %</label><input id="kfX" type="number" min="-200" max="200" step="1"></div><div><label for="kfY">垂直 %</label><input id="kfY" type="number" min="-200" max="200" step="1"></div><div><label for="kfRotation">旋轉 °</label><input id="kfRotation" type="number" min="-720" max="720" step="1"></div><div><label for="kfScale">縮放 %</label><input id="kfScale" type="number" min="10" max="500" step="1"></div><div><label for="kfOpacity">不透明度 %</label><input id="kfOpacity" type="number" min="0" max="100" step="1"></div><div><label for="pivotX">旋轉中心 X %</label><input id="pivotX" type="number" min="0" max="100" step="1"></div><div><label for="pivotY">旋轉中心 Y %</label><input id="pivotY" type="number" min="0" max="100" step="1"></div><div><label for="kfEasing">緩動</label><select id="kfEasing"><option value="linear">等速</option><option value="ease-in">漸入</option><option value="ease-out">漸出</option><option value="ease-in-out">漸入漸出</option></select></div></div>
 <label><input id="kfVisible" type="checkbox" checked> 此影格顯示</label>
-<div class="row"><button id="newFrame">新增影格</button><button id="saveFrame">儲存影格設定</button><button id="removeFrame">移除選取影格</button></div></details></div><div class="motion-pane" data-motion-pane="scene" hidden><label for="sceneSeconds">本格停留秒數</label><input id="sceneSeconds" type="number" min="1" max="30" step=".5"><label for="sceneMotion">畫面動態</label><select id="sceneMotion"><option value="still">靜止</option><option value="push">推近</option><option value="pan">橫移</option><option value="pulse">光影變化</option></select><button id="previewScene" style="margin-top:10px">▷ 預覽畫面</button></div><div class="motion-pane" data-motion-pane="audio" hidden><label for="cueType">本格音效</label><select id="cueType"><option value="none">無</option><option value="train">列車掠過</option><option value="signal">訊號短音</option><option value="door">車門聲</option><option value="wave">海浪</option><option value="wind">風聲</option><option value="clock">鐘錶滴答</option><option value="custom">自訂音訊</option></select><label for="cueDelay">音效延遲秒數</label><input id="cueDelay" type="number" min="0" max="10" step=".1"><label for="cueFile">匯入音效（最多 1.5 MB）</label><input id="cueFile" type="file" accept="audio/*"><div class="row" style="margin-top:8px"><span id="cueName" class="small muted"></span><button id="clearCue">移除</button><button id="previewCue">▷ 試聽</button></div>
+<div class="row"><button id="newFrame">新增影格</button><button id="saveFrame">儲存影格設定</button><button id="removeFrame">移除選取影格</button></div></details></div>
+<div class="motion-pane" data-motion-pane="scene" hidden><label for="sceneSeconds">本格停留秒數</label><input id="sceneSeconds" type="number" min="1" max="30" step=".5"><label for="sceneMotion">畫面動態</label><select id="sceneMotion"><option value="still">靜止</option><option value="push">推近</option><option value="pan">橫移</option><option value="pulse">光影變化</option></select><button id="previewScene" style="margin-top:10px">▷ 預覽畫面</button></div>
+<div class="motion-pane" data-motion-pane="audio" hidden><h3>本格音效</h3><label for="cueType">音效</label><select id="cueType"><option value="none">無</option><option value="train">列車掠過</option><option value="signal">訊號短音</option><option value="door">車門聲</option><option value="wave">海浪</option><option value="wind">風聲</option><option value="clock">鐘錶滴答</option><option value="custom">自訂音訊</option></select><label for="cueDelay">音效延遲秒數</label><input id="cueDelay" type="number" min="0" max="10" step=".1"><label for="cueFile">匯入音效（最多 1.5 MB）</label><input id="cueFile" type="file" accept="audio/*"><div class="row" style="margin-top:8px"><span id="cueName" class="small muted"></span><button id="clearCue">移除</button><button id="previewCue">▷ 試聽</button></div>
 <div class="v44-box audio46">
- <h3>聲音設計</h3><p class="small muted">配樂、環境音與台詞可同時播放。分格音效可在上方快速設定。</p>
+ <h3>配樂與多軌聲音</h3><p class="small muted">配樂、環境音與台詞可同時播放。</p>
  <div id="mixHeading47"><h3>混音控制</h3>
 <label for="mixMaster47">總音量 <output id="mixMasterValue47"></output></label><input id="mixMaster47" type="range" min="0" max="1" step=".1">
 <div class="row"><button id="mixPlay47">播放混音</button><button id="mixStop47">停止</button><span id="mixTime47"></span></div>
-<label for="mixSeek47">時間位置</label><input id="mixSeek47" type="range" min="0" max="1" step=".1">
+<label for="mixSeek47">時間位置</label><input id="mixSeek47" type="range" min="0" max="1" step=".1" value="0">
 <div id="mixTimeline47"></div></div><div class="quick46"><label for="quickType46">加入的聲音類型</label>
  <select id="quickType46"><option value="bgm">背景音樂 · 整部作品</option><option value="amb">環境音 · 整部作品</option><option value="sfx">音效 · 目前分格</option><option value="voice">人聲 · 目前分格</option></select>
  <label for="multiFile">選擇音訊檔（每檔最多 1.5 MB）</label><input id="multiFile" type="file" accept="audio/*"></div>
@@ -458,21 +698,22 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
   <div class="row"><button id="previewTrack">▷ 試聽</button><button id="stopTrack">停止</button><button id="removeTrack">移除音訊</button></div>
  </div>
 </div></div>
-<p id="motionFeedback" class="motion-feedback" role="status"></p><p class="small muted">整頁模式顯示靜態分格；逐格與自動播放會執行演出。</p></div>
-</section>
+
+<p class="small muted">整頁模式顯示靜態分格；逐格與自動播放會執行演出。</p>
+<div hidden><label for="audioFile">舊版背景音樂</label><input id="audioFile" type="file" accept="audio/*"><p id="audioName"></p><button id="clearAudio">移除音訊</button></div></aside>
+</div>
 <div class="studio-foot48"><button id="save" hidden>儲存到此瀏覽器</button><button id="preview" hidden>預覽作品</button>
- <details><summary>草稿工具</summary><button id="reset">還原示範作品</button></details>
 </div>
 </div>
 </section>
 <section id="case" class="hidden">
 <div class="intro"><div><div class="eyebrow">Product case study</div><h1>從遊戲引擎走向 Web</h1><p class="muted">產品規劃、設計取捨與可操作原型。</p></div></div>
-<div class="case-grid"><div class="card case-wide"><div class="eyebrow">Product plan / 新版規劃</div><h3>以分格演出串起創作與閱讀</h3><p>延續 FrameHarbor 讓每個人製作有聲微漫畫的理念。先以 Web 驗證作者能否安排畫面、文字與音效，以及讀者能否依自己的節奏閱讀。</p></div><div class="card"><div class="eyebrow">Creator flow</div><h3>作者操作流程</h3><p>建立頁面 → 選取分格 → 加入圖片與對話 → 調整圖層順序及動畫時間 → 設定本格音效 → 預覽 → 儲存本機草稿。</p></div><div class="card"><div class="eyebrow">Reader flow</div><h3>讀者操作流程</h3><p>選擇作品 → 整頁瀏覽 → 切換逐格或自動播放 → 開啟音訊 → 放大或全螢幕閱讀 → 收藏或模擬解鎖。</p></div>
+<div class="case-grid"><div class="card case-wide"><div class="eyebrow">Product plan / 新版規劃</div><h3>以分格演出串起創作與閱讀</h3><p>延續 FrameHarbor 讓每個人製作有聲微漫畫的理念。先以 Web 驗證作者能否安排畫面、文字與音效，以及讀者能否依自己的節奏閱讀。</p></div><div class="card"><div class="eyebrow">Creator flow</div><h3>作者操作流程</h3><p>建立頁面 → 選取分格 → 加入圖片與對話 → 調整圖層順序及動畫時間 → 設定本格音效 → 預覽 → 儲存本機草稿。</p></div><div class="card"><div class="eyebrow">Reader flow</div><h3>讀者操作流程</h3><p>選擇作品 → 逐格閱讀 → 切換整頁或自動播放 → 開啟音訊 → 放大或全螢幕閱讀 → 收藏或模擬購買付費章節。</p></div>
 <div class="card case-wide"><div class="eyebrow">01 / Context</div><h3>產品背景</h3><p>原有互動漫畫概念包含作者逐格編輯、圖片與音訊圖層、動畫播放及讀者互動。新版探索以瀏覽器完成橫版漫畫創作與閱讀，降低使用者開始體驗的門檻。</p>
 <div class="metric-grid"><div class="metric"><strong>2</strong><span class="small">作者與讀者角色</span></div><div class="metric"><strong>3</strong><span class="small">閱讀模式</span></div><div class="metric"><strong>16:9</strong><span class="small">橫式畫布</span></div></div></div>
 <div class="card"><div class="eyebrow">02 / Problem</div><h3>使用者需求</h3><ul><li>作者需要直覺的分格、圖層與演出設定。</li><li>讀者需要自行決定閱讀節奏。</li><li>發行方需要規劃授權、互動與收益。</li></ul></div>
 <div class="card"><div class="eyebrow">03 / Decision</div><h3>為何先做 Web</h3><p>以連結即可展示，作者預覽與讀者播放共用畫面邏輯。Web 對截圖與錄影的限制有限，因此正式付費發行仍需另行評估內容保護與營運需求。</p></div>
-<div class="card"><div class="eyebrow">04 / Scope</div><h3>原型已實作</h3><p>作品價值評估、收藏與星等、模擬付費章節、關鍵影格、多軌音訊及本機閱讀體驗。</p></div>
+<div class="card"><div class="eyebrow">04 / Scope</div><h3>原型已實作</h3><p>讀者價值概況、收藏與星等、模擬付費章節、關鍵影格、多軌音訊及本機閱讀體驗。</p></div>
 <div class="card"><div class="eyebrow">05 / Next</div><h3>後續驗證</h3><p>觀察作者安排一格演出所需時間、讀者是否能掌握逐格與自動播放。正式會員、金流、跨裝置同步、內容審核及分潤尚未實作。</p></div>
 </div>
 <section class="guide50"><div class="eyebrow">Iteration / 設計迭代</div><h3>從位置進度到瀏覽紀錄</h3>
@@ -490,8 +731,12 @@ body:has(#editor:not(.hidden)) main{max-width:1680px}
  <div id="importProject46" hidden><label for="projectFile46">選擇 FrameHarbor JSON 作品檔</label><input id="projectFile46" type="file" accept=".json,application/json"></div>
  <div id="importPreview46"></div><p id="importStatus46" role="status" class="small muted"></p>
  <div class="row"><button id="commitImport46" class="primary">建立匯入作品</button></div>
+</dialog>
+<dialog id="delDialog55" class="import46 del-dialog55" aria-labelledby="delTitle55" aria-describedby="delText55">
+ <h2 id="delTitle55"></h2><p id="delText55" class="small muted">分鏡、素材和閱讀紀錄會一起刪除。刪除後 15 秒內可以復原。</p>
+ <div class="row"><button id="cancelDel55" autofocus>取消</button><button id="confirmDel55" class="danger55">刪除作品</button></div>
 </dialog></main>
-<footer>FrameHarbor · FrameHarbor 作品集原型｜資料僅儲存在目前瀏覽器，購買與收益為流程示意。<br>© 2026 FrameHarbor · <a href="copyright.html" style="color:var(--accent)">著作權與素材說明</a></footer>
+<footer>FrameHarbor 互動漫畫作品集原型｜資料僅儲存在目前瀏覽器，購買與收益為流程示意。<br>© 2026 FrameHarbor · <a href="copyright.html" style="color:var(--accent)">著作權與素材說明</a></footer>
 <audio id="player" loop></audio>
 <script>
 const $=id=>document.getElementById(id);
@@ -654,7 +899,97 @@ let data=fresh();
 try{let saved=JSON.parse(localStorage.getItem(key)||localStorage.getItem('panel-studio-portfolio-v1')||'null');if(saved&&Array.isArray(saved.pages)&&saved.pages.length&&saved.pages.every(p=>Array.isArray(p)&&p.length))data=saved;}catch(e){}
 let tab='reader',mode='whole',page=0,step=0,ep=0,es=0,selected='',timer=null,soundOn=false,activeView=false;
 const current=()=>data.pages[ep][es];
-function notify(message,editor=false){$(editor?'editStatus':'readerStatus').textContent=message;}
+var noticeTimer55={};
+function notify(message,editor=false){
+ const el=$(editor?'editStatus':'readerStatus');el.textContent=message;
+ const k=editor?'editor':'reader';
+ clearTimeout(noticeTimer55[k]);noticeTimer55[k]=setTimeout(()=>{el.textContent='';},8000);
+}
+function notifyUndo55(message,undo){
+ notify(message,true);
+ clearTimeout(noticeTimer55.editor);noticeTimer55.editor=setTimeout(()=>{$('editStatus').textContent='';},15000);
+ const b=document.createElement('button');b.textContent='復原';b.onclick=undo;$('editStatus').append(' ',b);
+}
+function takeTracks55(panels){
+ const ids=new Set(panels.map(q=>q.id)),taken=data.audioTracks.map((t,i)=>({t,i})).filter(x=>x.t.scope==='panel'&&ids.has(x.t.target));
+ data.audioTracks=data.audioTracks.filter(t=>!taken.some(x=>x.t===t));
+ return taken;
+}
+function returnTracks55(taken){
+ taken.forEach(x=>data.audioTracks.splice(Math.min(x.i,data.audioTracks.length),0,x.t));
+}
+const trash55='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+function locate55(q){
+ const pi=data.pages.findIndex(p=>p.includes(q));if(pi<0)return false;
+ ep=pi;es=data.pages[pi].indexOf(q);return true;
+}
+function afterRemove55(cur,pi,si){
+ if(!locate55(cur)){ep=Math.min(pi,data.pages.length-1);es=Math.min(si,data.pages[ep].length-1);selected='';}
+ renderEditor();dirty50();$('panelChoices').querySelector('.story-card48.active')?.focus({preventScroll:true});
+}
+function removePage55(pi){
+ if(data.pages.length<2||!data.pages[pi])return;
+ const p=data.pages[pi],cur=data.pages[ep][es],back=p.includes(cur)?cur:null,work=library.active;
+ stopTrackPreview();
+ const tracks=takeTracks55(p),label='第 '+(pi+1)+' 頁';
+ data.pages.splice(pi,1);afterRemove55(cur,pi,0);
+ notifyUndo55('已刪除'+label+'（'+p.length+' 格'+(tracks.length?'、'+tracks.length+' 個專屬音訊':'')+'）。',()=>{
+  if(work!==library.active){notify('已切換到其他作品，無法復原。',true);return;}
+  const now=data.pages[ep][es];data.pages.splice(Math.min(pi,data.pages.length),0,p);returnTracks55(tracks);
+  if(back)selected='';locate55(back||now);renderEditor();dirty50();notify('已復原'+label+'。',true);
+ });
+}
+function removePanel55(pi,si){
+ const p=data.pages[pi],q=p?.[si],cur=data.pages[ep][es],back=q===cur,work=library.active;if(!q)return;
+ if(p.length<2){removePage55(pi);return;}
+ stopTrackPreview();
+ const tracks=takeTracks55([q]),label='頁 '+(pi+1)+' · 格 '+(si+1);
+ p.splice(si,1);afterRemove55(cur,pi,si);
+ notifyUndo55('已刪除「'+label+'」'+(tracks.length?'與 '+tracks.length+' 個專屬音訊':'')+'。',()=>{
+  if(work!==library.active){notify('已切換到其他作品，無法復原。',true);return;}
+  if(!data.pages.includes(p)||p.length>=3){notify('這一頁已滿三格，無法復原。',true);return;}
+  const now=data.pages[ep][es];p.splice(Math.min(si,p.length),0,q);returnTracks55(tracks);
+  if(back)selected='';locate55(back?q:now);renderEditor();dirty50();notify('已復原「'+label+'」。',true);
+ });
+}
+function activate55(w){
+ library.active=w.id;data=w.data;page=step=ep=es=0;selected='';mode='whole';stop();
+}
+function removeWork55(id){
+ const i=library.works.findIndex(w=>w.id===id);if(i<0||library.works.length<2)return;
+ $('delTitle55').textContent='刪除「'+library.works[i].data.title+'」？';
+ $('confirmDel55').onclick=()=>{$('delDialog55').close();deleteWork55(id);};
+ $('cancelDel55').onclick=()=>$('delDialog55').close();
+ $('delDialog55').showModal();
+}
+function deleteWork55(id){
+ const i=library.works.findIndex(w=>w.id===id);if(i<0||library.works.length<2)return;
+ const w=library.works[i],title=w.data.title,wasActive=id===library.active;
+ stopTrackPreview();
+ library.works.splice(i,1);
+ if(id.startsWith('story51-'))library.removedDemos55=[...(library.removedDemos55||[]),id];
+ if(wasActive)activate55(library.works[Math.min(i,library.works.length-1)]);
+ persist();renderEditor();
+ notifyUndo55('已刪除作品「'+title+'」。',()=>{
+  library.works.splice(Math.min(i,library.works.length),0,w);
+  library.removedDemos55=(library.removedDemos55||[]).filter(x=>x!==id);
+  if(wasActive)activate55(w);
+  const ok=persist();renderEditor();if(ok)notify('已復原作品「'+title+'」。',true);
+ });
+}
+function removeLayer55(p,id){
+ const i=p.layers.findIndex(x=>x.id===id);if(i<0)return;
+ const l=p.layers[i],name=layerTitle(l,i),back=id===selected,work=library.active;
+ p.layers.splice(i,1);if(back)selected='';renderEditor();dirty50();
+ const rows=$('layers').querySelectorAll('.layer-pick');rows[Math.min(p.layers.length-i,rows.length-1)]?.focus({preventScroll:true});
+ notifyUndo55('已刪除圖層「'+name+'」。',()=>{
+  if(work!==library.active){notify('已切換到其他作品，無法復原。',true);return;}
+  if(back||current()!==p)selected=l.id;
+  p.layers.splice(Math.min(i,p.layers.length),0,l);
+  data.pages.forEach((panels,pi)=>{const si=panels.indexOf(p);if(si>=0){ep=pi;es=si;}});
+  renderEditor();dirty50();notify('已復原圖層「'+name+'」。',true);
+ });
+}
 function persist44(quiet=false){
  try{
   const w=library.works.find(x=>x.id===library.active);if(w)w.data=data;
@@ -728,20 +1063,19 @@ function renderEditor44(){
  $('workTitle').value=data.title;
  renderStoryboard48();
  $('editStage').innerHTML=panelHTML(p,es,true);
- $('layers').innerHTML=[...p.layers].reverse().map(l=>`<div class="layer-item"><button data-select="${esc(l.id)}" class="${selected===l.id?'active':''}">${l.type==='text'?esc(l.text.slice(0,12)||'對話'): '圖片'}</button><button data-up="${esc(l.id)}" title="向前">↑</button><button data-down="${esc(l.id)}" title="向後">↓</button></div>`).join('')+'<p class="small muted">底層：示範場景</p>';
+ $('layers').innerHTML=[...p.layers].reverse().map(l=>`<div class="layer-item"><button data-select="${esc(l.id)}" class="${selected===l.id?'active':''}">${l.type==='text'?esc(l.text.slice(0,12)||'對話'): '圖片'}</button><button data-up="${esc(l.id)}" aria-label="圖層往上移" title="圖層往上移">↑</button><button data-down="${esc(l.id)}" aria-label="圖層往下移" title="圖層往下移">↓</button></div>`).join('')+'<p class="small muted">底層：示範場景</p>';
  const l=p.layers.find(x=>x.id===selected);
  $('properties').innerHTML=l?`<div class="section-label">選取的圖層</div>
  ${l.type==='text'?`<label for="layerText">對話文字</label><textarea id="layerText" maxlength="100" rows="3">${esc(l.text)}</textarea>`:''}
  <div class="fields"><div><label for="lx">水平 %</label><input id="lx" type="number" min="0" max="95" value="${l.x}"></div><div><label for="ly">垂直 %</label><input id="ly" type="number" min="0" max="95" value="${l.y}"></div></div>
  <label for="lw">寬度 %</label><input id="lw" type="range" min="10" max="100" value="${l.w}">
  <label for="anim">進場動畫</label><select id="anim">${[['none','無'],['fade','淡入'],['slide','位移'],['zoom','縮放']].map(([v,n])=>`<option value="${v}" ${l.anim===v?'selected':''}>${n}</option>`).join('')}</select>
- <label><input id="visible" type="checkbox" ${l.visible?'checked':''}> 顯示圖層</label><button id="deleteLayer" style="margin-top:8px">移除此圖層</button>`:'<p class="muted small">新增或選取圖層以編輯。</p>';
+ <label><input id="visible" type="checkbox" ${l.visible?'checked':''}> 顯示圖層</label>`:'<p class="muted small">新增或選取圖層以編輯。</p>';
  if(l){
   if($('layerText'))$('layerText').oninput=e=>{l.text=e.target.value;refreshCanvas();};
   for(const [id,prop,min,max] of [['lx','x',0,95],['ly','y',0,95],['lw','w',10,100]])$(id).oninput=e=>{l[prop]=Math.max(min,Math.min(max,Number(e.target.value)||min));if(prop==='w')l.fit=false;refreshCanvas();};
   $('anim').onchange=e=>l.anim=e.target.value;
   $('visible').onchange=e=>{l.visible=e.target.checked;refreshCanvas();};
-  $('deleteLayer').onclick=()=>{p.layers=p.layers.filter(x=>x.id!==selected);selected='';renderEditor();};
  }
  $('audioName').textContent=data.audioName||'尚未加入音訊';
  renderLibrary();
@@ -751,7 +1085,7 @@ function renderEditor44(){
  bindControls();
 }
 function refreshCanvas(){ $('editStage').innerHTML=panelHTML(current(),es,true); }
-function moveLayer(id,dir){let a=current().layers,i=a.findIndex(l=>l.id===id),j=i+dir;if(i>=0&&j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];selected=id;renderEditor();}}
+function moveLayer(id,dir){let a=current().layers,i=a.findIndex(l=>l.id===id),j=i+dir;if(i>=0&&j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];selected=id;renderEditor();dirty50();}}
 function bindControls(){
  const on=(selector,fn)=>document.querySelectorAll(selector).forEach(b=>{b.onclick=()=>fn(b);});
  on('[data-tab]',b=>show(b.dataset.tab));
@@ -776,12 +1110,12 @@ $('addText').onclick=()=>{let l=textLayer('輸入對話',12,30);current().layers
 $('addImage').onclick=()=>$('imageFile').click();
 function readFile(file,cb){let r=new FileReader();r.onload=()=>cb(r.result);r.onerror=()=>notify('檔案讀取失敗。',true);r.readAsDataURL(file);}
 $('imageFile').onchange=e=>{let f=e.target.files[0];e.target.value='';if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>1500000){notify('請使用 1.5 MB 以下的 PNG、JPEG 或 WebP。',true);return;}let p=current();readFile(f,src=>{let l={id:uid(),type:'image',src,x:20,y:20,w:35,anim:'fade',visible:true};p.layers.push(l);selected=l.id;renderEditor();});};
-$('audioFile').onchange=e=>{let f=e.target.files[0];e.target.value='';if(!f)return;if(!f.type.startsWith('audio/')||f.size>1500000){notify('請使用 1.5 MB 以下的音訊檔。',true);return;}readFile(f,src=>{data.audio=src;data.audioName=f.name;$('audioName').textContent=f.name;notify('音訊已加入，請儲存作品。',true);});};
+$('audioFile').onchange=e=>{let f=e.target.files[0];e.target.value='';if(!f)return;if(!f.type.startsWith('audio/')||f.size>1500000){notify('請使用 1.5 MB 以下的音訊檔。',true);return;}readFile(f,src=>{data.audio=src;data.audioName=f.name;$('audioName').textContent=f.name;notify('音訊已加入，請儲存草稿。',true);});};
 $('clearAudio').onclick=()=>{data.audio='';data.audioName='';soundOn=false;$('player').pause();$('player').removeAttribute('src');renderEditor();};
 $('save').onclick=()=>{if(persist())notify('已儲存至目前瀏覽器。',true);};
 $('preview').onclick=()=>{page=ep;step=es;mode='step';
 show('reader',true);notify('正在預覽目前編輯的作品。');};
-$('reset').onclick=()=>{if(confirm('確定還原示範作品？目前本機編輯內容將被取代。')){data=fresh();ep=es=page=step=0;selected='';soundOn=false;$('player').pause();$('player').removeAttribute('src');persist();renderEditor();notify('已還原示範作品。',true);}};
+$('reset').onclick=()=>{if(confirm('確定用示範作品《末班車的訊號》取代目前作品「'+data.title+'」？原內容會被覆蓋，無法復原。')){data=fresh();ep=es=page=step=0;selected='';soundOn=false;$('player').pause();$('player').removeAttribute('src');persist();renderEditor();notify('已用《末班車的訊號》取代目前作品。',true);}};
 let drag=null;
 $('editStage').addEventListener('pointerdown',e=>{
  let el=e.target.closest('[data-layer]');if(!el)return;
@@ -797,7 +1131,7 @@ $('editStage').addEventListener('pointermove',e=>{
  let el=[...$('editStage').querySelectorAll('[data-layer]')].find(x=>x.dataset.layer===d.l.id);
  if(el){el.style.left=d.l.x+'%';el.style.top=d.l.y+'%';}
 });
-function endDrag(){if(drag){drag=null;renderEditor();}}
+function endDrag(){if(drag){const d=drag;drag=null;renderEditor();if(d.l.x!==d.x||d.l.y!==d.y)dirty50();}}
 $('editStage').addEventListener('pointerup',endDrag);
 $('editStage').addEventListener('pointercancel',endDrag);
 let audioCtx=null,ambience=null,cueTimer=null,cueAudio=null,cueNodes=[],lastCue='';
@@ -908,7 +1242,7 @@ function renderTimeline(){
  $('cueFile').onchange=e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   if(!f.type.startsWith('audio/')||f.size>1500000){notify('請使用 1.5 MB 以下的音訊檔。',true);return;}
-  readFile(f,src=>{p.cueAudio=src;p.cueName=f.name;p.cue='custom';renderTimeline();notify('本格音效已加入，請儲存。',true);});
+  readFile(f,src=>{p.cueAudio=src;p.cueName=f.name;p.cue='custom';renderTimeline();notify('本格音效已加入，請儲存草稿。',true);});
  };
  $('clearCue').onclick=()=>{delete p.cueAudio;delete p.cueName;if(p.cue==='custom')p.cue='none';renderTimeline();};
  enhanceMotionUI();
@@ -916,7 +1250,7 @@ function renderTimeline(){
  renderKeyframeUI();
 }
 
-let motionTab='layer',previewAnimation=null,previewAudio=null;
+let motionTab='props',previewAnimation=null,previewAudio=null;
 function layerTitle(l,i){
  return l.name||((l.type==='text'?'文字':'圖片')+' '+(i+1));
 }
@@ -925,17 +1259,19 @@ function renderLayerBase47(){
  $('layerCount').textContent=layers.length+' 個圖層';
  $('layers').innerHTML=[...layers].reverse().map(l=>{
   const i=layers.indexOf(l),name=layerTitle(l,i),isText=l.type==='text';
-  const thumb=isText?'<span class="layer-symbol">T</span>':'<img src="'+esc(l.src)+'" alt="">';
+  const thumb=isText?'<span class="layer-symbol">T</span>':'<img class="'+(Number.isInteger(l.actor51)?'actor55':Number.isInteger(l.fx51)?'fx55':'')+'" src="'+esc(l.src)+'" alt="">';
   return '<div class="layer-row '+(l.id===selected?'is-selected':'')+'">'+
    '<button class="layer-pick" data-select="'+esc(l.id)+'" aria-label="選取 '+esc(name)+'">'+
    '<span class="layer-thumb">'+thumb+'</span><span class="layer-desc"><b>'+esc(name)+'</b>'+
    '<small>'+(l.background47?'背景':isText?'文字':'圖片')+' · '+(i+1)+'</small></span></button>'+
-   '<button class="layer-eye" data-eye="'+esc(l.id)+'" aria-label="'+(l.visible?'隱藏':'顯示')+' '+esc(name)+'">'+(l.visible?'顯示':'隱藏')+'</button>'+
-   '<div class="layer-order"><button data-up="'+esc(l.id)+'" '+(i===layers.length-1?'disabled':'')+' title="向前">↑</button>'+
-   '<button data-down="'+esc(l.id)+'" '+(i===0?'disabled':'')+' title="向後">↓</button></div></div>';
+   '<button class="layer-eye" data-eye="'+esc(l.id)+'" aria-label="'+(l.visible?'隱藏':'顯示')+' '+esc(name)+'">'+(l.visible?'顯示中':'已隱藏')+'</button>'+
+   '<div class="layer-order"><button data-up="'+esc(l.id)+'" '+(i===layers.length-1?'disabled':'')+' aria-label="圖層往上移" title="圖層往上移">↑</button>'+
+   '<button data-down="'+esc(l.id)+'" '+(i===0?'disabled':'')+' aria-label="圖層往下移" title="圖層往下移">↓</button></div>'+
+   '<button class="work-del55" data-del-layer="'+esc(l.id)+'" aria-label="刪除圖層「'+esc(name)+'」" title="刪除圖層">'+trash55+'</button></div>';
  }).join('');
+ $('layers').querySelectorAll('[data-del-layer]').forEach(b=>b.onclick=()=>removeLayer55(p,b.dataset.delLayer));
  $('layers').querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{
-  const l=layers.find(x=>x.id===b.dataset.eye);if(l){l.visible=!l.visible;renderEditor();}
+  const l=layers.find(x=>x.id===b.dataset.eye);if(l){l.visible=!l.visible;renderEditor();dirty50();}
  });
  const l=layers.find(x=>x.id===selected);
  $('layerName').disabled=!l;$('layerName').value=l?layerTitle(l,layers.indexOf(l)):'';
@@ -1012,7 +1348,7 @@ async function addImageFiles(files,point){
    x:Math.min(65,(point?.x??20)+i*3),y:Math.min(75,(point?.y??20)+i*3),w:35,anim:'fade',visible:true};
   p.layers.push(l);selected=l.id;
  });
- if(loaded.length){renderEditor();notify('已加入 '+loaded.length+' 個圖片圖層'+(valid.length<files.length?'，部分檔案格式或大小不符。':'。'),true);}
+ if(loaded.length){renderEditor();dirty50();notify('已加入 '+loaded.length+' 個圖片圖層'+(valid.length<files.length?'，部分檔案格式或大小不符。':'。'),true);}
 }
 function initLayerDrop(){
  $('imageFile').onchange=e=>{const files=[...e.target.files];e.target.value='';if(files.length)addImageFiles(files);};
@@ -1139,9 +1475,9 @@ function renderAdvancedTracks(){
    '<span class="track-name">'+esc(layerTitle(l,layers.indexOf(l)))+'<small>'+kind+'</small></span>'+
    '<span class="track-lane" style="--tick54:'+(100*step/end)+'%">'+bars+'</span></button>';
  }).join(''):'<p class="small muted">加入圖片或文字後，即可設定動畫。</p>';
- $('motionTracks').innerHTML=ruler+rows+'<p class="small muted">本格停留 '+seconds+' 秒 · 綠色進場／橘色退場／圓點為關鍵影格</p>';
+ $('motionTracks').innerHTML=ruler+rows+'<p class="small muted">本格停留 '+seconds+' 秒 · 綠色進場／橘色退場／菱形為關鍵影格</p>';
  if(end>seconds+.01)$('motionTracks').innerHTML+='<p class="small muted">部分動畫超過本格停留時間，請調整秒數。</p>';
- $('motionTracks').querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{selected=b.dataset.track;renderEditor();});
+ $('motionTracks').querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{selected=b.dataset.track;if(motionTab!=='layer')motionTab='layer';renderEditor();});
 }
 function effectFrames(type,out=false){
  const f=motionFrames[type]||motionFrames.none;
@@ -1301,7 +1637,7 @@ function renderReader44(){
   $('gateBuy').onclick=buyChapter;stopCue();stopMultiAudio();
  }
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
- $('counter').textContent=mode==='whole'?'頁 '+(page+1)+' / '+data.pages.length:(page+1)+' 頁 · '+(step+1)+' / '+data.pages[page].length+' 格';
+ $('counter').textContent=mode==='whole'?'第 '+(page+1)+' / '+data.pages.length+' 頁':'第 '+(page+1)+' 頁 · 第 '+(step+1)+' / '+data.pages[page].length+' 格';
  const total=data.pages.reduce((n,p)=>n+p.length,0),pos=data.pages.slice(0,page).reduce((n,p)=>n+p.length,0)+(mode==='whole'?data.pages[page].length:step+1);
  $('progressBar').style.width=(100*pos/total)+'%';
  $('prev').disabled=page===0&&(mode==='whole'||step===0);
@@ -1334,7 +1670,7 @@ function rateWork(value){
 }
 async function shareWork(){
  if(authorPreview){notify('作者預覽不計入讀者數據。');return;}
- if(location.protocol==='file:'){notify('本機檔案沒有可供他人開啟的連結。部署網站後即可分享。');return;}
+ if(location.protocol==='file:'){notify('目前是本機檔案，無法分享連結。');return;}
  const kind=$('shareKind').value;
  try{
   if(navigator.share)await navigator.share({title:data.title,text:data.title,url:location.href});
@@ -1342,18 +1678,21 @@ async function shareWork(){
   else{notify('此環境無法自動分享。');return;}
   const state=sessionRead('share');
   if(!state){data.metrics[kind]++;sessionWrite('share',kind);persist(true);}
-  updateReaderStats();notify(state?'已分享；本工作階段已計分。':'已完成分享或複製連結。');
+  updateReaderStats();notify(state?'已完成分享。':'已完成分享或複製連結。');
  }catch(e){if(e.name!=='AbortError')notify('分享未完成，請複製瀏覽器網址。');}
 }
 function renderLibrary(){
  $('workList').innerHTML=library.works.map(item=>{
   const d=ensure44(item.data),m=d.metrics,active=item.id===library.active;
-  return '<button class="work-card '+(active?'active':'')+'" data-work="'+esc(item.id)+'" aria-pressed="'+active+'">'+
+  return '<div class="work-row55'+(active?' active':'')+'"><button class="work-card '+(active?'active':'')+'" data-work="'+esc(item.id)+'" aria-pressed="'+active+'">'+
    '<span class="work-cover">'+workCover(d)+'</span><span class="work-info"><b>'+esc(d.title)+'</b>'+
    '<small>完讀 '+m.complete+' · 收藏 '+m.favorite+' · 分享 '+(m.organic+m.campaign+m.reward+m.legacyShare)+'</small>'+
-   '<strong>'+score(d)+' 分</strong></span><span class="tag">'+(active?'編輯中':'開啟')+'</span></button>';
+   '<strong>'+score(d)+' 分</strong></span><span class="tag">'+(active?'編輯中':'開啟')+'</span></button>'+
+   '<button class="work-del55" data-del-work="'+esc(item.id)+'" aria-label="刪除作品「'+esc(d.title)+'」" title="'+(library.works.length<2?'至少要保留一部作品':'刪除作品')+'"'+(library.works.length<2?' disabled':'')+'>'+
+   trash55+'</button></div>';
  }).join('');
  $('workList').querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>switchWork(b.dataset.work));
+ $('workList').querySelectorAll('[data-del-work]').forEach(b=>b.onclick=()=>removeWork55(b.dataset.delWork));
  const m=data.metrics;
  $('valueBreakdown').innerHTML=Object.entries(metricLabels).map(([key,label])=>
   '<div class="metric"><span class="small muted">'+label+'</span><strong>'+m[key]+'</strong></div>').join('');
@@ -1481,7 +1820,7 @@ function renderTrackUIBase44(){
  const tracks=data.audioTracks;
  if(!tracks.some(t=>t.id===trackSelected))trackSelected=tracks[0]?.id||'';
  $('multiList').innerHTML=tracks.map(t=>'<button data-track-audio="'+esc(t.id)+'" class="'+(t.id===trackSelected?'active':'')+'">'+
-  esc(t.name)+' · '+({bgm:'BGM',amb:'環境音',sfx:'音效',voice:'人聲'}[t.type]||'音軌')+'</button>').join('')||'<p class="small muted">尚未加入多軌音訊。</p>';
+  esc(t.name)+' · '+({bgm:'背景音樂',amb:'環境音',sfx:'音效',voice:'人聲'}[t.type]||'音軌')+'</button>').join('');
  $('multiList').querySelectorAll('[data-track-audio]').forEach(b=>b.onclick=()=>{stopTrackPreview();trackSelected=b.dataset.trackAudio;renderTrackUI();});
  const t=tracks.find(x=>x.id===trackSelected);
  const fields=[['trackName','name',''],['trackType','type','sfx'],['trackScope','scope','panel'],['trackOffset','offset',0],
@@ -1507,7 +1846,7 @@ function renderTrackUIBase44(){
   trackPreview.play().catch(()=>notify('無法試聽此音訊。',true));
  };
  $('stopTrack').onclick=stopTrackPreview;
- $('removeTrack').onclick=()=>{if(t&&confirm('移除此音軌？')){stopTrackPreview();data.audioTracks=data.audioTracks.filter(x=>x!==t);renderTrackUI();}};
+ $('removeTrack').onclick=()=>{if(t&&confirm('移除此音訊？')){stopTrackPreview();data.audioTracks=data.audioTracks.filter(x=>x!==t);renderTrackUI();}};
 }
 function importTrack(file){
  if(!file||!file.type.startsWith('audio/')||file.size>1500000){notify('請選擇 1.5 MB 以下的音訊檔。',true);return;}
@@ -1515,7 +1854,7 @@ function importTrack(file){
  readFile(file,src=>{
   const t={id:uid(),name:file.name.replace(/\.[^.]+$/,'').slice(0,40),src,type:'sfx',scope:'panel',
    target:current().id,offset:0,duration:0,volume:.7,fadeIn:0,fadeOut:0,loop:false};
-  quickTrack47(t);d.audioTracks.push(t);trackSelected=t.id;renderTrackUI();notify('已加入音軌，請儲存作品。',true);
+  quickTrack47(t);d.audioTracks.push(t);trackSelected=t.id;renderTrackUI();notify('已加入音訊，請儲存草稿。',true);
  });
 }
 
@@ -1703,7 +2042,7 @@ function bindCards45(root){
 }
 function renderHubBase45(){
  syncNav45();const shelf=readerView45==='shelf';
- $('hubEyebrow45').textContent=shelf?'MY LIBRARY':'COMIC DISCOVERY';
+ $('demo50').hidden=shelf;
  $('hubTitle45').textContent=shelf?'我的書櫃':'探索作品';
  $('hubIntro45').textContent=shelf?'管理收藏、購買章節與閱讀進度。':'瀏覽作品、查看章節與作者資訊，開始你的閱讀。';
  $('browseControls45').hidden=shelf;$('shelfFilters45').hidden=!shelf;
@@ -1734,11 +2073,11 @@ function ratingValue45(d){return d.metrics.ratingCount?d.metrics.ratingSum/d.met
 function renderDetail45(){
  const w=library.works.find(x=>x.id===detailId45);if(!w){view45('discover');return;}
  const d=w.data,m=meta45(d),p=progress45(d);
- $('detail45').innerHTML='<button id="detailBack45">← 返回列表</button><div class="detail-cover45" style="margin:12px 0">'+workCover(d)+'</div>'+
+ $('detail45').innerHTML='<button id="detailBack45">← 返回列表</button><div class="detail-head55"><div class="detail-cover45">'+workCover(d)+'</div><div>'+
   '<div class="tag45">'+esc(m.genre)+' · '+esc(m.author)+'</div><h1>'+esc(d.title)+'</h1><p class="muted">'+esc(m.desc)+'</p>'+
   '<p class="small muted">'+(d.metrics.ratingCount?ratingValue45(d).toFixed(1)+' / 5 · '+d.metrics.ratingCount+' 筆評價':'尚無星等評價')+
-  ' · '+p.percent+'% 閱讀進度</p><div class="row"><button id="detailRead45" class="primary">'+(p.started&&!p.complete?'繼續閱讀':'開始閱讀')+'</button>'+
-  '<button id="detailFavorite45">'+(d.favorite?'♥ 已收藏':'♡ 收藏')+'</button></div><div class="rule"></div><h2>章節目錄</h2>'+
+  ' · '+p.percent+'% 閱讀進度</p><div class="row"><button id="detailRead45" class="primary">'+(p.complete?'重新閱讀':p.started?'繼續閱讀':'開始閱讀')+'</button>'+
+  '<button id="detailFavorite45">'+(d.favorite?'♥ 已收藏':'♡ 收藏')+'</button></div></div></div><div class="rule"></div><h2>章節目錄</h2>'+
   d.chapters.map(c=>{
    const pi=d.pages.findIndex(q=>q.chapterId===c.id);if(pi<0)return '';
    return '<div class="chapter-row45"><span><b>'+esc(c.title)+'</b><br><small class="muted">'+esc(status45(d,c))+
@@ -1979,8 +2318,6 @@ function export46(){
 function init46(){
  document.querySelectorAll('[data-editor46]').forEach(b=>b.onclick=()=>{editorSection46=b.dataset.editor46;editorNav46();});
  $('activeWork46').onchange=e=>switchWork(e.target.value);
- $('jumpLayers46').onclick=()=>$('layersHeading46').scrollIntoView({behavior:'smooth',block:'start'});
- $('quickImport46').onclick=()=>$('importOpen46').onclick();
  $('previewTop46').onclick=()=>$('preview').onclick();
  $('saveTop46').onclick=()=>$('save').onclick();
  $('importOpen46').onclick=()=>{resetImport46();$('importMode46').value='images';renderImport46();$('importDialog46').showModal();};
@@ -2247,7 +2584,6 @@ function show(t,preview=false){stopMixPreview47();showBase47(t,preview);}
 function switchWork(id){stopMixPreview47();switchWorkBase47(id);}
 function init47(){
  library.works.forEach(w=>{mixSettings47(w.data);w.data.pages.forEach(p=>p.forEach(q=>ensureBg47(q)));});
- $('audioSidebar47').onclick=()=>{motionTab='audio';updateMotionTabs();$('mixHeading47').scrollIntoView({behavior:'smooth'});};
  const nav=document.querySelectorAll('[data-editor46]');
  nav.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.editor46!=='canvas')stopMixPreview47();}));
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMixPreview47();stopMultiAudio();}});
@@ -2268,14 +2604,25 @@ function storyThumb48(q){
  return '<span class="thumb-composite54">'+layers+'</span>'+(animated?'<span class="thumb-motion54" title="含動態設定">▶</span>':'');
 }
 function renderStoryboard48(){
- const root=$('panelChoices'),left=root.scrollLeft||0;
- root.innerHTML=data.pages.map((arr,pi)=>arr.map((q,si)=>{
+ const root=$('panelChoices'),left=root.scrollLeft||0,top=root.scrollTop||0;
+ const lone=data.pages.length<2;
+ root.innerHTML=data.pages.map((arr,pi)=>'<div class="page-head55'+(pi===ep?' active':'')+'"><b>第 '+(pi+1)+' 頁</b>'+
+  '<button class="work-del55" data-del-page="'+pi+'" aria-label="刪除第 '+(pi+1)+' 頁（'+arr.length+' 格）" title="'+(lone?'至少要保留一頁':'刪除整頁（'+arr.length+' 格）')+'"'+(lone?' disabled':'')+'>'+trash55+'</button></div>'+
+  arr.map((q,si)=>{
   const active=pi===ep&&si===es,caption=q.layers.find(l=>l.type==='text'&&l.visible)?.text||'';
-  return '<button class="story-card48 '+(active?'active':'')+'" data-edit="'+pi+','+si+'" '+(active?'aria-current="true"':'')+'>'+
+  return '<div class="story-item55"><button class="story-card48 '+(active?'active':'')+'" data-edit="'+pi+','+si+'" '+(active?'aria-current="true"':'')+'>'+
    '<span class="story-img48">'+storyThumb48(q)+'</span><b>頁 '+(pi+1)+' · 格 '+(si+1)+'</b>'+
-   '<small>'+esc(caption||'無對話')+' · '+(Number(q.seconds)||3.5)+' 秒</small></button>';
+   '<small>'+esc(caption||'無對話')+' · '+(Number(q.seconds)||3.5)+' 秒</small></button>'+
+   '<button class="work-del55" data-del-panel="'+pi+','+si+'" aria-label="刪除頁 '+(pi+1)+' · 格 '+(si+1)+'" title="'+(arr.length>1?'刪除分格':lone?'至少要保留一格':'刪除分格（這頁只有一格，整頁會一起刪除）')+'"'+(lone&&arr.length<2?' disabled':'')+'>'+trash55+'</button></div>';
  }).join('')).join('');
- root.scrollLeft=left;
+ root.scrollLeft=left;root.scrollTop=top;
+ root.querySelectorAll('[data-del-page]').forEach(b=>b.onclick=()=>removePage55(Number(b.dataset.delPage)));
+ root.querySelectorAll('[data-del-panel]').forEach(b=>b.onclick=()=>removePanel55(...b.dataset.delPanel.split(',').map(Number)));
+ const now=root.querySelector('.story-card48.active');
+ if(now&&root.scrollHeight>root.clientHeight+4){
+  const head=es?now:now.parentElement.previousElementSibling;if(head.offsetTop<root.scrollTop)root.scrollTop=head.offsetTop;
+  else if(now.offsetTop+now.offsetHeight>root.scrollTop+root.clientHeight)root.scrollTop=now.offsetTop+now.offsetHeight-root.clientHeight;
+ }
 }
 function renderEditor(){
  renderEditorBase48();
@@ -2299,7 +2646,6 @@ function moveStory48(dir){
 function init48(){
  $('prevStory48').onclick=()=>moveStory48(-1);
  $('nextStory48').onclick=()=>moveStory48(1);
- $('jumpTimeline48').onclick=()=>$('timelineSection48').scrollIntoView({behavior:'smooth',block:'start'});
  $('panelChoices').addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.preventDefault();moveStory48(e.key==='ArrowRight'?1:-1);
@@ -2367,11 +2713,11 @@ function readingInfo(){
  const p=progress45(data);
  $('progressBar').style.width=p.percent+'%';
  if(authorPreview){
-  $('progressNote49').textContent='';$('currentPosition49').textContent='';return;
+  $('progressNote49').textContent='作者預覽不記錄閱讀進度。';$('endNext55').hidden=true;return;
  }
- $('readerProgress45').textContent='累計瀏覽進度 '+p.percent+'% · '+p.count+' / '+p.total+' 格';
- $('currentPosition49').textContent=mode==='whole'?'目前位置：第 '+(page+1)+' / '+data.pages.length+' 頁（整頁）':
-  '目前位置：第 '+(page+1)+' / '+data.pages.length+' 頁 · 第 '+(step+1)+' / '+data.pages[page].length+' 格';
+ $('readerProgress45').textContent='已瀏覽 '+p.percent+'% · '+p.count+' / '+p.total+' 格';
+ const atEnd=page===data.pages.length-1&&(mode==='whole'||step===data.pages[page].length-1);
+ $('endNext55').hidden=!atEnd||!canReadPage(page);
  $('progressNote49').textContent=mode==='whole'?'整頁停留約 '+(Math.max(2000,data.pages[page].length*1500)/1000)+' 秒後自動記錄瀏覽。':
   '逐格停留至少 0.8 秒後記錄瀏覽。';
  const available=data.pages.flatMap((p,i)=>canReadPage(i)?p:[]);
@@ -2390,9 +2736,9 @@ function syncFocus(){
  const focused=expanded||native;
  player.classList.toggle('theater',focused);
  document.body.classList.toggle('reading-focus',focused);
- $('expand').textContent=expanded?'▣ 恢復一般閱讀':'▣ 放大閱讀';
+ $('expand').textContent=expanded?'恢復一般閱讀':'放大閱讀';
  $('expand').setAttribute('aria-pressed',String(expanded));
- $('fullscreen').textContent=native?'⛶ 退出全螢幕':'⛶ 全螢幕';
+ $('fullscreen').textContent=native?'退出全螢幕':'全螢幕';
  $('fullscreen').setAttribute('aria-pressed',String(native));
 }
 async function exitNative(){
@@ -2420,14 +2766,19 @@ function onFullscreenChange(){
 document.addEventListener('fullscreenchange',onFullscreenChange);
 document.addEventListener('webkitfullscreenchange',onFullscreenChange);
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&expanded){expanded=false;syncFocus();$('expand').focus();}
+ if(e.key==='Escape'&&expanded){expanded=false;syncFocus();$('expand').focus();return;}
+ // 閱讀時可用左右鍵翻格；輸入欄位、選單與視窗內不攔截。
+ if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+ if(tab!=='reader'||readerView45!=='read'||e.target.closest?.('input,select,textarea,dialog'))return;
+ const button=$(e.key==='ArrowLeft'?'prev':'next');if(button.disabled)return;
+ e.preventDefault();navigateReader(e.key==='ArrowLeft'?-1:1);
 });
 $('startDemo50').onclick=()=>{
  const w=library.works.find(w=>w.id==='story51-0')||library.works[0];
  if(w)openReading45(w.id,0);
 };
 $('caseDemo50').onclick=()=>show('case');
-for(const story of storyScenes51){const b=document.createElement('button');b.textContent=story.title+' · '+story.genre;b.onclick=()=>openReading45('story51-'+story.kind,0);$('storyButtons51').appendChild(b);}
+$('endNext55').onclick=()=>{if(expanded){expanded=false;syncFocus();}if(document.fullscreenElement||document.webkitFullscreenElement)exitNative().catch(()=>{});view45('discover');};
 function installStories51(){
  // A clean public visit starts with the three featured stories. Existing libraries stay intact.
  let clean=false;
@@ -2436,7 +2787,7 @@ function installStories51(){
  for(const w of library.works){if(/^story51-[012]$/.test(w.id)&&w.data.meta45?.author==='aniComic 原創示範'){w.data.meta45.author='FrameHarbor 原創示範';added=true;}}
  for(const story of storyScenes51){
   const id='story51-'+story.kind;
-  if(library.works.some(w=>w.id===id))continue;
+  if(library.works.some(w=>w.id===id)||(library.removedDemos55||[]).includes(id))continue;
   const d=fresh(),k=story.kind;
   d.title=story.title;d.meta45={author:'FrameHarbor 原創示範',genre:story.genre,desc:story.desc};
   const chapter={id:'chapter51-'+k,title:'第一幕',free:true,price:0,previewPages:0};
@@ -2473,7 +2824,7 @@ function dirty50(){
 }
 $('editor').addEventListener('input',dirty50,true);
 $('editor').addEventListener('change',dirty50,true);
-const editActions50=['addPanel','newPage','addText','deleteLayer','newChapter','removeTrack','newFrame','saveFrame','removeFrame','applyMotionPreset','bgCopy47','bgReset47','bgBuiltin47'];
+const editActions50=['addPanel','newPage','addText','newChapter','removeTrack','newFrame','saveFrame','removeFrame','applyMotionPreset','bgCopy47','bgReset47','bgBuiltin47','bgDelete47','fitImage'];
 $('editor').addEventListener('click',e=>{if(editActions50.includes(e.target.closest('button')?.id))dirty50();},true);
 window.addEventListener('beforeunload',e=>{if(['dirty','error'].includes($('saveState50').dataset.state)){e.preventDefault();e.returnValue='';}});
 bindControls();

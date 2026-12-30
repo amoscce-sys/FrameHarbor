@@ -2372,6 +2372,7 @@ function installStories51(){
  let clean=false;
  try{clean=['panel-studio-library-v50','panel-studio-library-v49','panel-studio-library-v48','panel-studio-library-v47','panel-studio-library-v46','panel-studio-library-v45','panel-studio-library-v44','panel-studio-library-v43','panel-studio-portfolio-v4','panel-studio-portfolio-v1'].every(k=>!localStorage.getItem(k));}catch(e){}
  let added=false;
+ for(const w of library.works){if(/^story51-[012]$/.test(w.id)&&w.data.meta45?.author==='aniComic 原創示範'){w.data.meta45.author='FrameHarbor 原創示範';added=true;}}
  for(const story of storyScenes51){
   const id='story51-'+story.kind;
   if(library.works.some(w=>w.id===id))continue;
